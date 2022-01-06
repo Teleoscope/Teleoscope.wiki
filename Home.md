@@ -1,1 +1,1 @@
-Welcome to the CorpusExplorer wiki!
+Welcome to the Teleoscope wiki!
