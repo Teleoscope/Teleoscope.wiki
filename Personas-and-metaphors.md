@@ -22,3 +22,4 @@ Topics are formed by identifying clusters of similar documents. Constellations a
 ![Constellation metaphor](https://github.com/Teleoscope/Teleoscope/blob/cf97a89678e7aaa715d0344d3a550b33c3e77104/images/171EE3ED-A7C7-497B-B47F-29DDC274100B.gif)
 
 
+Thanks to Vita Chan for all this great UX work! https://vita3825.myportfolio.com/teleoscope
