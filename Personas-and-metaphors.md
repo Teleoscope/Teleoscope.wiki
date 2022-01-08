@@ -13,6 +13,12 @@ The user personas follow the philosophy of designing for extreme types of users.
 
 For this project, text similarity and topic modelling is being compared to operating a telescope and identifying constellations. This is because we are using Euclidean metrics for our document similarity. However, to avoid classic visualization problems, this is more a guiding metaphor for designing user interactions rather than a suggestion for direct representation of document similarity.
 
-Using NLP in qualitative data analysis is like pointing a telescope and forming constellations. NLP model moves towards documents that are relevant to the researcher. Telescope reorients to stars that are favourable to the stargazer. Topics are formed by identifying clusters of similar documents. Constellations are formed through stars that appear close together.
+Using NLP in qualitative data analysis is like pointing a telescope and forming constellations. NLP model moves towards documents that are relevant to the researcher like a telescope reorients to stars that are favourable to the stargazer.
+
+![Telescope metaphor](https://github.com/Teleoscope/Teleoscope/blob/cf97a89678e7aaa715d0344d3a550b33c3e77104/images/58DEAE48-DCBC-44F3-8F72-ECF86AD7141A.gif)
+
+Topics are formed by identifying clusters of similar documents. Constellations are formed through stars that appear close together.
+
+![Constellation metaphor](https://github.com/Teleoscope/Teleoscope/blob/cf97a89678e7aaa715d0344d3a550b33c3e77104/images/58DEAE48-DCBC-44F3-8F72-ECF86AD7141A.gif)
 
 
