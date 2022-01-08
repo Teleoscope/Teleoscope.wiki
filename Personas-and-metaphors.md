@@ -19,6 +19,6 @@ Using NLP in qualitative data analysis is like pointing a telescope and forming 
 
 Topics are formed by identifying clusters of similar documents. Constellations are formed through stars that appear close together.
 
-![Constellation metaphor](https://github.com/Teleoscope/Teleoscope/blob/cf97a89678e7aaa715d0344d3a550b33c3e77104/images/58DEAE48-DCBC-44F3-8F72-ECF86AD7141A.gif)
+![Constellation metaphor](https://github.com/Teleoscope/Teleoscope/blob/cf97a89678e7aaa715d0344d3a550b33c3e77104/images/171EE3ED-A7C7-497B-B47F-29DDC274100B.gif)
 
 
