@@ -7,7 +7,7 @@ Pre-React (or Angular, etc.), if you wanted to make a pop-up in HTML, you would 
 
 React solves this by (a) using a virtual DOM and (2) forcing dataflow to be unidirectional. The practical effect is that components are constantly being re-rendered, and therefore are effectively stateless. There are two ways that information can be passed between components:
 
-1. Hierarchically from parent to child, or from child to parent through a callback.
+1. Hierarchically from parent to child, or from child to parent through a [callback](https://reactjs.org/docs/faq-functions.html).
 2. Indirectly by using a common data [store](https://redux.js.org/api/store).
 
 A heuristic for deciding between the two methods would be:
