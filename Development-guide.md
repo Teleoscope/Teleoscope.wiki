@@ -38,7 +38,10 @@ Right now we’re using a request server (`server.py`) to handle communication b
 
 The request server ONLY handles data IN from the frontend and OUT to RabbitMQ. 
 
-## Celery
-[Celery](https://docs.celeryproject.org/) is the technology that handles concurrency for Teleoscope. It was chosen after playing around with many other libraries and chosen for its simplicity and wide adoption. However, it can be a little difficult to wrap your head around to begin with. I strongly suggest playing with toy examples to get your development environment set up.
+## Celery and RabbitMQ
+[Celery](https://docs.celeryproject.org/) is the technology that handles concurrency for Teleoscope. Celery workers consume tasks that are in the [RabbitMQ](https://www.rabbitmq.com/) queue. These were chosen after playing around with many other libraries and were chosen for its simplicity and wide adoption. However, they can be a little difficult to wrap your head around to begin with. I strongly suggest playing with toy examples to get your development environment set up.
 
-For example, work through the [Getting Started](https://docs.celeryproject.org/en/stable/getting-started/index.html) tutorial with a local copy of RabbitMQ and Celery to understand how it works. However, since it is installed and run on the LEAP Machine, you do not have to do this unless you’re developing for the backend (i.e., `tasks.py` or `server.py`). 
+For example, work through the [Getting Started](https://docs.celeryproject.org/en/stable/getting-started/index.html) tutorial with a local copy of RabbitMQ and Celery to understand how it works. However, since it is installed and run on the LEAP Machine, you do not have to do this unless you’re developing for the backend (i.e., `tasks.py` or `server.py`).
+
+## MongoDB
+[MonogoDB](mongodb.com/) is a no-SQL database that uses JSON-like objects to store data. It was chosen after playing around with SQL databases that weren't quite doing the trick. MongoDB has good cross-platform support (e.g., we use [pymongo](https://pymongo.readthedocs.io/en/stable/) and [plays well with NextJS](https://www.mongodb.com/developer/how-to/nextjs-with-mongodb/)). You'll want to install [MongoDB Compass](https://www.mongodb.com/products/compass) to help inspect the database, debug connections, and more.
