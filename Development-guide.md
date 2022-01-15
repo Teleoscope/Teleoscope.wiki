@@ -1,3 +1,5 @@
+# Frontend
+
 The frontend is based in [NextJS](https://nextjs.org/), which is effectively an optimized [React](https://reactjs.org/) framework. If you don’t have a lot of experience with React, it can be a confusing at first. The most important parts of React to understand are the **virtual DOM/component lifecycle** and the forced **unidirectional dataflow**.
 
 ## Virtual DOM and Dataflow
@@ -30,4 +32,13 @@ However, certain user interactions require faster latency than that policy would
 
 For now, take a “constantly pull” and “push as needed” approach. Luckily, NextJS has a robust [API framework](https://nextjs.org/docs/api-routes/introduction) that uses [SWR](https://swr.vercel.app/docs/with-nextjs) to keep data fresh, so you don’t have to worry about pulling if you use SWR and the API. Pushing protocol is still being designed and we need active input on design decisions!
 
+# Backend
 ## Request server
+Right now we’re using a request server (`server.py`) to handle communication between the frontend and the backend. It could likely be eliminated with RabbitMQ’s [webSTOMP](https://www.rabbitmq.com/web-stomp.html) plugin, but that’s TBD. Rather then spending a lot of time on the request server, it would be better to move over to webSTOMP ASAP. It would also enforce the (strict) data policy for the request server:
+
+The request server ONLY handles data IN from the frontend and OUT to RabbitMQ. 
+
+## Celery
+[Celery](https://docs.celeryproject.org/) is the technology that handles concurrency for Teleoscope. It was chosen after playing around with many other libraries and chosen for its simplicity and wide adoption. However, it can be a little difficult to wrap your head around to begin with. I strongly suggest playing with toy examples to get your development environment set up.
+
+For example, work through the [Getting Started](https://docs.celeryproject.org/en/stable/getting-started/index.html) tutorial with a local copy of RabbitMQ and Celery to understand how it works. However, since it is installed and run on the LEAP Machine, you do not have to do this unless you’re developing for the backend (i.e., `tasks.py` or `server.py`). 
