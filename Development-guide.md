@@ -39,7 +39,6 @@ frontend
 ├── components
 ├── stores
 └── actions
-
 ```
 The frontend is still actively being developed and has not completely stabilized. For now, we'll just focus on these important folders. 
 
@@ -96,6 +95,30 @@ actions
 └── fav.js
 ```
 Files under `stores` such as `store.js` are where the data is stored and read from. Files under `actions` are where the actions that can mutate store data are kept. Right now there is only one action and store implemented. You can use these as a template. See below for details.
+
+### MaterialUI
+All of our components make heavy use of [MaterialUI](https://mui.com/getting-started/usage/). This makes prototyping very quick. Before trying to redesign the wheel, check and see if there is a pre-made MaterialUI component that you can use. You simply include the component that you want to use in the header and use it in your component:
+
+``` //MyComponent.js
+import Card from '@material-ui/core/Card';
+import { makeStyles } from '@material-ui/core/styles';
+
+const useStyles = makeStyles((theme) => ({
+  root: {
+    marginBottom: theme.spacing(2),
+    },
+  },
+}));
+
+export default function MyComponent(props) {
+  const classes = useStyles();
+  return (
+        <Card className={classes.root}></Card>
+  )
+}
+```
+
+### Components, Stores, and Actions
 
 
 # Backend
