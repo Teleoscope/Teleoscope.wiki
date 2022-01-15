@@ -122,7 +122,7 @@ export default function MyComponent(props) {
 
 When designing a new local state that needs to be shared among components, create new `store` and `action` file for it. The rough rule is up to one store per component. Initialize your store with the action:
 
-```
+``` newStore.js
 import { configureStore } from '@reduxjs/toolkit'
 import NewAction from "../actions/newAction" 
 export default configureStore({
@@ -134,8 +134,7 @@ export default configureStore({
 
 and your action with 
 
-```
-// actions.js
+``` //newAction.js
 import { createSlice } from '@reduxjs/toolkit'
 export const NewAction = createSlice({
   name: 'myAction',
