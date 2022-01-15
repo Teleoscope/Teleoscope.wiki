@@ -40,7 +40,10 @@ frontend
 ├── actions
 ├── stores
 ```
-For now, we'll just focus on these folders. The folder `pages` is the entrypoint for the app and the API:
+The frontend is still actively being developed and has not completely stabilized. For now, we'll just focus on these important folders. 
+
+### Pages
+The folder `pages` is the entrypoint for the app and the API:
 ```
 frontend/pages
 ├── api
@@ -51,6 +54,32 @@ frontend/pages
 └── index.js
 ```
 `_app.js` is the App component needed by NextJS whereas `index.js` is the actual entrypoint for the React structure. You only really need to pay attention to `index.js`. Everything under `api` is a connection to MongoDB structured as [dynamic API routes](https://nextjs.org/docs/api-routes/dynamic-api-routes). For example, connect to the LEAP server, start the development server with `npm run start` and navigate to http://localhost:3000/api/queries/wifi to see what documents would be returned for a simple text search for "wifi". Then, say you wanted to check out the post with id `f5hpvi`, you would navigate to http://localhost:3000/api/posts/f5hpvi.
+
+If you need a new API endpoint, then follow the structure as given by the previous examples:
+```
+frontend/pages/api/posts
+├── [postid].js
+└── index.js
+```
+Where `api/<the kind of object of interest>/index.js` gets the full collection (up to a page limit) of some kind and `[<the id of interest>]
+.js` returns a single value.
+
+### Components
+
+```
+frontend/components
+├── DocSet.js
+├── DocSetLabel.js
+├── MenuBar.js
+├── Notes.js
+├── PostList.js
+├── PostListItem.js
+├── SearchBar.js
+├── StoryCard.js
+├── TextAction.js
+├── TextReader.js
+├── Workspace.js
+```
 
 # Backend
 ## Request server
