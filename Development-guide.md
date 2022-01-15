@@ -68,17 +68,24 @@ Where `api/<the kind of object of interest>/index.js` gets the full collection (
 
 ```
 frontend/components
-├── DocSet.js
-├── DocSetLabel.js
-├── MenuBar.js
-├── Notes.js
-├── PostList.js
-├── PostListItem.js
-├── SearchBar.js
-├── StoryCard.js
-├── TextAction.js
-├── TextReader.js
 ├── Workspace.js
+│   ├── DocSet.js
+│   │   ├── StoryCard.js
+│   │   │   └── TextReader.js
+│   │   │       └── TextAction.js
+│   │   │
+│   │   ├── SearchBar.js
+│   │   │
+│   │   └── PostList.js
+│   │       └── PostListItem.js
+│   │
+│   ├── DocSetLabel.js
+│   └── MenuBar.js
+│
+└── Notes.js
+
+
+
 ```
 
 # Backend
