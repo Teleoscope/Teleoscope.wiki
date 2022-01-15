@@ -162,7 +162,15 @@ import {newAction} from "../actions/newAction"
 
 export default function MyComponent(props) {
   const myActionVal = useSelector((state) => state.myActionReducer.value)  
-  return (myActionVal ? <span>OK</span> : <span>Good</span>)
+  return (myActionVal ? 
+    <span 
+      onClick={() => dispatch(newAction(true))}
+    >OK</span> 
+    : 
+    <span 
+      onClick={() => dispatch(newAction(false))}
+    >Good</span>
+  )
 }
 ```
 
