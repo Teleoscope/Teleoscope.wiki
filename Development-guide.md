@@ -37,8 +37,9 @@ For now, take a “constantly pull” and “push as needed” approach. Luckily
 frontend
 ├── pages
 ├── components
-├── actions
 ├── stores
+└── actions
+
 ```
 The frontend is still actively being developed and has not completely stabilized. For now, we'll just focus on these important folders. 
 
@@ -82,11 +83,20 @@ frontend/components
 │   ├── DocSetLabel.js
 │   └── MenuBar.js
 │
-└── Notes.js
+└── Notes.js (cross-cutting)
+```
+This structure is for the current design iteration, but will likely change for the next. However, it's useful to look at the current component structure to get an idea of how to design for the next iteration. 
 
-
+All components are contained in `Workspace.js`. This top-level component will direct all data flow downwards for hierarchical dataflow. However, as noted above, we're moving to a system of using stores instead:
 
 ```
+stores
+└── store.js
+actions
+└── fav.js
+```
+Files under `stores` such as `store.js` are where the data is stored and read from. Files under `actions` are where the actions that can mutate store data are kept. Right now there is only one action and store implemented. You can use these as a template. See below for details.
+
 
 # Backend
 ## Request server
