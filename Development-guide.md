@@ -50,7 +50,7 @@ frontend/pages
 │   └── queries
 └── index.js
 ```
-`_app.js` is the App component needed by NextJS whereas `index.js` is the actual entrypoint for the React structure. You only really need to pay attention to `index.js`. Everything under `api` is a connection to MongoDB structured as [dynamic API routes](https://nextjs.org/docs/api-routes/dynamic-api-routes). For example, connect to the LEAP server, start the development server with `npm run start` and navigate to http://localhost:3000/api/queries/wifi to see what documents would be returned for a simple text search for "wifi".
+`_app.js` is the App component needed by NextJS whereas `index.js` is the actual entrypoint for the React structure. You only really need to pay attention to `index.js`. Everything under `api` is a connection to MongoDB structured as [dynamic API routes](https://nextjs.org/docs/api-routes/dynamic-api-routes). For example, connect to the LEAP server, start the development server with `npm run start` and navigate to http://localhost:3000/api/queries/wifi to see what documents would be returned for a simple text search for "wifi". Then, say you wanted to check out the post with id `f5hpvi`, you would navigate to http://localhost:3000/api/posts/f5hpvi.
 
 # Backend
 ## Request server
