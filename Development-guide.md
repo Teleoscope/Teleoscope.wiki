@@ -32,6 +32,26 @@ However, certain user interactions require faster latency than that policy would
 
 For now, take a “constantly pull” and “push as needed” approach. Luckily, NextJS has a robust [API framework](https://nextjs.org/docs/api-routes/introduction) that uses [SWR](https://swr.vercel.app/docs/with-nextjs) to keep data fresh, so you don’t have to worry about pulling if you use SWR and the API. Pushing protocol is still being designed and we need active input on design decisions!
 
+## Frontend structure
+```
+frontend
+├── pages
+├── components
+├── actions
+├── stores
+```
+For now, we'll just focus on these folders. The folder `pages` is the entrypoint for the app and the API:
+```
+frontend/pages
+├── api
+│   ├── counts
+│   ├── docsets
+│   ├── posts
+│   └── queries
+└── index.js
+```
+`_app.js` is the App component needed by NextJS whereas `index.js` is the actual entrypoint for the React structure. You only really need to pay attention to `index.js`. Everything under `api` is a connection to MongoDB structured as [dynamic API routes](https://nextjs.org/docs/api-routes/dynamic-api-routes). For example, connect to the LEAP server, start the development server with `npm run start` and navigate to http://localhost:3000/api/queries/wifi to see what documents would be returned for a simple text search for "wifi".
+
 # Backend
 ## Request server
 Right now we’re using a request server (`server.py`) to handle communication between the frontend and the backend. It could likely be eliminated with RabbitMQ’s [webSTOMP](https://www.rabbitmq.com/web-stomp.html) plugin, but that’s TBD. Rather then spending a lot of time on the request server, it would be better to move over to webSTOMP ASAP. It would also enforce the (strict) data policy for the request server:
