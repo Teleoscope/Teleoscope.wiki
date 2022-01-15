@@ -1,4 +1,4 @@
-The frontend is based in NextJS, which is effectively an optimized React framework. If you don’t have a lot of experience with React, it can be a confusing at first. The most important parts of React to understand are the **virtual DOM/component lifecycle** and the forced **unidirectional dataflow**.
+The frontend is based in [NextJS](https://nextjs.org/), which is effectively an optimized [React](https://reactjs.org/) framework. If you don’t have a lot of experience with React, it can be a confusing at first. The most important parts of React to understand are the **virtual DOM/component lifecycle** and the forced **unidirectional dataflow**.
 
 ## Virtual DOM and Dataflow
 You can think of any modern website that you visit as being composed of a an HTML document (e.g., `index.html`) that imports scripting languages, multimedia, and visual styles (CSS), and which has been rendered in your browser. The document object model (DOM) is essentially the HTML tags from `index.html` that your browser manipulates. Scripting languages can change the text of the DOM to create animations, user interactions, and more.
@@ -16,4 +16,18 @@ Use (1 - hierarchical) if the dataflow is always from parent to child (e.g., use
 
 Use (2 - stores) if the dataflow needs to go back up to a parent, and down to another child.
 
-This project uses (1) more than (2) but is moving towards (2).
+This project uses (1) more than (2) but is moving towards (2). However, see the next section for considerations.
+
+## MongoDB and Dataflow
+Teleoscope needs to deal with a number of different latency problems. There is **internet latency** from passing messages back and forth from the LEAP server. There is **big-data latency** from searching and processing many documents. There is **ML latency** from building and calling ML models. 
+
+Ideally, we would like to enforce a dataflow policy of:
+- MongoDB holds canonical state control
+- Celery workers can check out a MongoDB item, mutate it, and update MongoDB.
+- The Frontend only reads from MongoDB and requests a mutation from Celery.
+
+However, certain user interactions require faster latency than that policy would allow. For example, if you click a button on the interface, it should have immediate feedback like we are normally used to on webpages. Therefore, React has to manage **some** state. Further, if every UI interaction required a call to the LEAP server, we would quickly bottleneck traffic.
+
+For now, take a “constantly pull” and “push as needed” approach. Luckily, NextJS has a robust [API framework](https://nextjs.org/docs/api-routes/introduction) that uses [SWR](https://swr.vercel.app/docs/with-nextjs) to keep data fresh, so you don’t have to worry about pulling if you use SWR and the API. Pushing protocol is still being designed and we need active input on design decisions!
+
+## Request server
