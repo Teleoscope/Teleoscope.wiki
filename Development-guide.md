@@ -132,26 +132,38 @@ export default configureStore({
 })
 ```
 
-and your action with 
+and your action with:
 
-``` //newAction.js
+``` newAction.js
 import { createSlice } from '@reduxjs/toolkit'
 export const NewAction = createSlice({
   name: 'myAction',
   initialState: {
-    value: 0, // make this type the same as action.payload for consistency
+    value: false, // make this type the same as action.payload for consistency
   },
   reducers: {
-    myAction: (state, action) => {
+    myActionReducer: (state, action) => {
         state.value = action.payload
     },
   },
 })
 
 // Action creators are generated for each case reducer function
-export const { fav } = NewAction.actions
+export const { newAction } = NewAction.actions
 
 export default NewAction.reducer
+```
+
+Now you can use and mutate the state from your component:
+
+``` MyComponent.js
+import { useSelector, useDispatch } from 'react-redux'
+import {newAction} from "../actions/newAction"
+
+export default function MyComponent(props) {
+  const myActionVal = useSelector((state) => state.myActionReducer.value)  
+  return (myActionVal ? <span>OK</span> : <span>Good</span>)
+}
 ```
 
 # Backend
