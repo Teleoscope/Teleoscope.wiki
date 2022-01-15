@@ -120,6 +120,40 @@ export default function MyComponent(props) {
 
 ### Components, Stores, and Actions
 
+When designing a new local state that needs to be shared among components, create new `store` and `action` file for it. The rough rule is up to one store per component. Initialize your store with the action:
+
+```
+import { configureStore } from '@reduxjs/toolkit'
+import NewAction from "../actions/newAction" 
+export default configureStore({
+  reducer: {
+  	myAction: NewAction,
+  },
+})
+```
+
+and your action with 
+
+```
+// actions.js
+import { createSlice } from '@reduxjs/toolkit'
+export const NewAction = createSlice({
+  name: 'myAction',
+  initialState: {
+    value: 0, // make this type the same as action.payload for consistency
+  },
+  reducers: {
+    myAction: (state, action) => {
+        state.value = action.payload
+    },
+  },
+})
+
+// Action creators are generated for each case reducer function
+export const { fav } = NewAction.actions
+
+export default NewAction.reducer
+```
 
 # Backend
 ## Request server
