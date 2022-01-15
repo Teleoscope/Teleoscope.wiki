@@ -15,3 +15,8 @@ When I presented these problems to my group, they suggested that I separate thes
 ![](https://github.com/Teleoscope/Teleoscope/blob/a7067bdc0d579775659b805e7219a53d59e75e98/images/ba8fa9d7-22ef-4fbc-a14e-7d99ceaf5f20_rw_1200.jpg)
 While reiterating on the designs, the concept of 'favouriting' and 'hiding' documents became even unclearer to me, especially considering the new workflow that we had created. In the context of the original interface, these mechanisms were used to separate relevant documents from the dataset for easier access and to remove irrelevant documents. But this was changed when the NLP model was introduced so the user could provide positive and negative feedback to receive more accurate recommendations. 
 There was value in both of these interactions which motivated me to consider including both of them in the prototype. But when these features were discussed amongst the group, there was always a lot of confusion regarding which interactions we were referring to. This was a sign to me that the differences were too subtle, and I therefore needed to reconsider the functions in order to  make them more distinct.
+
+# Mapping the document flow
+The three major stages identified in the workflow had naturally resulted in a document flow where documents progressed through different phases. Based on this information, I created a mapping of these different stages, and by doing this, I was able to address the confusion by organizing and identifying the appropriate document interactions at each stage.
+
+![](https://github.com/Teleoscope/Teleoscope/blob/8e5450ecae9b45b46304ff92c54ac2bce5c7c6a5/images/602dbd08-f694-4560-bd88-e6a27a910e15_rw_1920.jpg)
