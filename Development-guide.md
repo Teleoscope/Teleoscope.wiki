@@ -119,7 +119,7 @@ export default function MyComponent(props) {
 ```
 
 ### Components, Stores, and Actions
-
+![](https://github.com/Teleoscope/Teleoscope/blob/1e5f14951c7ceb8f22167e68b6203467cc30e0b2/images/Screen%20Shot%202022-01-19%20at%2010.51.35%20AM.png)
 When designing a new local state that needs to be shared among components, create new `store` and `action` file for it. The rough rule is up to one store per component. Initialize your store with the action:
 
 ``` newStore.js
@@ -175,7 +175,7 @@ export default function MyComponent(props) {
 ```
 
 # Backend
-![](https://github.com/Teleoscope/Teleoscope/blob/02cfb80d807ce33b56199aefaa8088fac9adbec0/images/Screen%20Shot%202022-01-19%20at%2010.29.30%20AM.png)
+![](https://github.com/Teleoscope/Teleoscope/blob/1e5f14951c7ceb8f22167e68b6203467cc30e0b2/images/Screen%20Shot%202022-01-19%20at%2010.46.18%20AM.png)
 
 ## Request server
 Right now we’re using a request server (`server.py`) to handle communication between the frontend and the backend. It could likely be eliminated with RabbitMQ’s [webSTOMP](https://www.rabbitmq.com/web-stomp.html) plugin, but that’s TBD. Rather then spending a lot of time on the request server, it would be better to move over to webSTOMP ASAP. It would also enforce the (strict) data policy for the request server:
