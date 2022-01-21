@@ -8,7 +8,7 @@ This page is the specification for the interface standard for capturing program 
 
 ```.js
 {
-   system_time: 12345 , // JavaScript Number in milliseconds UTC
+   system_time: 12345,       // JavaScript Number in milliseconds UTC
    request_id: "asdfasdfjk", // A URL-safe random string of length 10
 }
 ```
