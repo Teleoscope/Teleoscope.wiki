@@ -1,10 +1,10 @@
 This page is the specification for the interface standard for capturing program state. Importantly, everything in this standard should be compatible with MongoDB BSON (https://docs.mongodb.com/manual/reference/bson-types/). All state-changing requests need to implement this standard in some way. Exactly how TBD: it could be just to pass a JSON object to the backend, or it could be to implement each field in a HTML query string.
+***
 
 :green_circle: means required
+
 :white_circle: means optional
 
-
-***
 | item        | required       | description |
 |-------------|----------------|-------------|
 `system_time` | :green_circle: | a timestamp that indicates when a state update happened.
