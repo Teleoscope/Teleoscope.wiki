@@ -6,6 +6,7 @@ This page is the specification for the interface standard for capturing program 
 
 ```
 {
-system_time: 
+system_time: JavaScript Number,
+request_id: 
 }
 ```
