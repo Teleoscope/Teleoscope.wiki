@@ -6,7 +6,7 @@ This page is the specification for the interface standard for capturing program 
 
 ```
 {
-system_time: JavaScript Number,
-request_id: 
+   system_time: JavaScript Number,
+   request_id: A URL-safe random string of length 10,
 }
 ```
