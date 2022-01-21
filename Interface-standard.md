@@ -15,5 +15,6 @@ This page is the specification for the interface standard for capturing program 
 {
    system_time: 1642748400011, // JavaScript Number in milliseconds UTC
    request_id: "asdfasdfjk",   // A URL-safe random string of length 10
+   query: "password",          // A URL-safe string of arbitrary length
 }
 ```
