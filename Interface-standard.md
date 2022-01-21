@@ -1,1 +1,1 @@
-`system_time`: a timestamp that indicates when a state update happened.
+`system_time` – a timestamp that indicates when a state update happened.
