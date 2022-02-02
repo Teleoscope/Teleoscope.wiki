@@ -24,3 +24,14 @@ This page is the specification for the interface standard for capturing program 
    ]                             // An array of docids of arbitrary length (TBD?)
 }
 ```
+`topics` collection
+
+```.js
+{
+    topic_id: "asdfasdfjk",     // A URL-safe random string of length 10
+    topic_name: "passwords",    // A URL-safe string of arbitrary length
+    documents: {},              // A set of documents
+    doc_count: 0,               // An integer between 0 and all docs
+    avg_vector: Array[512],     // An array that is the average of all doc vectors
+}
+```
