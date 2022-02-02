@@ -22,11 +22,21 @@ This page is the specification for the interface standard for capturing program 
    positive_docids: [
     "asdf123", "jklh456"
    ]                             // An array of docids of arbitrary length 
-   topic_id: "asdfasdfjk",       // A URL-safe random string of length 10
-   add_docs: ["asgh6238"],       // A list of doc ids to add to topic
-(TBD?)
 }
 ```
+
+
+```.js
+{
+   system_time: 1642748400011,   // JavaScript Number in milliseconds UTC
+   request_id: "asdfasdfjk",     // A URL-safe random string of length 10
+   topic_id: "asdfasdfjk",       // A URL-safe random string of length 10
+   add_docs: ["asgh6238"],       // A list of doc ids to add to topic
+}
+```
+
+
+
 `topics` collection
 
 ```.js
