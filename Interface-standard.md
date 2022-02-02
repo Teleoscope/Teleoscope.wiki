@@ -21,7 +21,10 @@ This page is the specification for the interface standard for capturing program 
    teleoscope_id: "jkljkljklj",  // A URL-safe random string of length 10
    positive_docids: [
     "asdf123", "jklh456"
-   ]                             // An array of docids of arbitrary length (TBD?)
+   ]                             // An array of docids of arbitrary length 
+   topic_id: "asdfasdfjk",       // A URL-safe random string of length 10
+   add_docs: ["asgh6238"],       // A list of doc ids to add to topic
+(TBD?)
 }
 ```
 `topics` collection
