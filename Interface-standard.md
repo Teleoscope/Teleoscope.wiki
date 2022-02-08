@@ -45,7 +45,7 @@ Below is a list of requests supported by the interface. Mandatory prerequisites 
 }
 ```
 
-## Create topic
+## Create_topic
 | item         | required       | description |
 |--------------|----------------|-------------|
 `system_time`  | :green_circle: | generic query of the document set.
