@@ -10,7 +10,7 @@ Below is a list of requests supported by the interface. Mandatory prerequisites 
 | request           | prerequisites  | description                                                                 |
 |-------------------|----------------|-----------------------------------------------------------------------------|
 [query](#query)     | query          | generic query of the document set
-[create_topic] (#create topic)      |                | creates a new topic
+[create_topic] (#create_topic)      |                | creates a new topic
 `add_to_topic`      |                | adds documents to a topic
 `remove_from_topic` |                | removes documents from a topic
 `delete_topic`      |                | removes a topic
