@@ -205,7 +205,7 @@ Below is a list of requests supported by the interface. Mandatory prerequisite f
 
 ## History (WIP)
 
-## Database effect
+### Database effect
 `topics` collection is updated to include:
 ```.js
 {
