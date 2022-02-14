@@ -191,12 +191,11 @@ Below is a list of requests supported by the interface. Mandatory prerequisite f
 ### Example request
 ```.js
 {
-   system_time: 1642748400011,   // JavaScript Number in milliseconds UTC
-   request_id: "asdfasdfjk",     // A URL-safe random string of length 10
-   teleoscope_id: "jkljkljklj",  // A URL-safe random string of length 10
-   positive_docs: [           // A dictionary of docids:direction
-    "asdf123", "jklh456"
-   ]
+   system_time: 1642748400011,                  // JavaScript Number in milliseconds UTC
+   request_id: "asdfasdfjk",                    // A URL-safe random string of length 10
+   teleoscope_id: "jkljkljklj",                 // A URL-safe random string of length 10
+   positive_docs: ["asdf123", "jklh456"],       // An array of docids
+   negative_docs: ["asdf888", "jklh394"],       // An array of docids
 }
 ```
 
@@ -208,7 +207,7 @@ Below is a list of requests supported by the interface. Mandatory prerequisite f
  history: {}, // tbd
  ranked_post_ids: ["abc123", "def356" ...],
  system_time: 1642749000001,
- coordinates: Array[512] // this is just for MongoDB, frontend doesn't need it yet
+ coordinate_state: Array[512] // this is just for MongoDB, frontend doesn't need it yet
 }
 ````
 
