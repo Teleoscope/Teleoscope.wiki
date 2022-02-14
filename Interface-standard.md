@@ -20,6 +20,10 @@ Below is a list of requests supported by the interface. Mandatory prerequisite f
 [reorient](#reorient)                   | `positive_docids`        | reorients Teleoscope based on user provided documents
 
 ## Query
+
+### User Effect
+- Updates the database such that the user can see the list of documents returned by the MongoDB find function called with the query as input.
+
 | item         | required       | description                                                        |
 |--------------|----------------|--------------------------------------------------------------------|
 `system_time`  | :green_circle: | a timestamp that indicates when a state update happened.
