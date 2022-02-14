@@ -207,7 +207,7 @@ Below is a list of requests supported by the interface. Mandatory prerequisite f
  history: {}, // tbd
  ranked_post_ids: ["abc123", "def356" ...],
  system_time: 1642749000001,
- coordinate_state: Array[512] // this is just for MongoDB, frontend doesn't need it yet
+ coordinate_state: Array[512] // updated at every call of reorient
 }
 ````
 
