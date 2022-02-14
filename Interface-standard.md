@@ -17,7 +17,7 @@ Below is a list of requests supported by the interface. Mandatory prerequisite f
 [merge topic](#merge-topic)             | `topic_id1`, `topic_id2` | merges (two?) topics together 
 [recommend docs](#recommend-docs)       | `topic_id`               | requests documents most similar to a given topic 
 [overlapping docs](#overlapping-docs)   | `topic_id1`, `topic_id2` | requests documents that occur in both topics
-[reorient](#reorient)                   | `positive_docids`        | reorients Teleoscope based on user provided documents
+[reorient](#reorient)                   | `positive_docids`, `negative_docids`        | reorients Teleoscope based on user provided documents
 
 ## Query
 
