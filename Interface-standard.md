@@ -176,6 +176,10 @@ Below is a list of requests supported by the interface. Mandatory prerequisite f
 ```
 
 ## Reorient
+
+## User Effect
+- Utilizes user feedback to update the list of ranked documents that the user sees for a given query.
+
 | item           | required       | description                                                             |
 |----------------|----------------|-------------------------------------------------------------------------|
 `system_time`    | :green_circle: | a timestamp that indicates when a state update happened.
