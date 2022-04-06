@@ -175,13 +175,7 @@ export default function MyComponent(props) {
 ```
 
 # Backend
-![](https://github.com/Teleoscope/Teleoscope/blob/59655087d6a4ff69f4756f9835f213d48fd1025b/images/Screen%20Shot%202022-04-06%20at%201.10.30%20PM.png)
-
-
-## Request server
-Right now we’re using a request server (`server.py`) to handle communication between the frontend and the backend. It could likely be eliminated with RabbitMQ’s [webSTOMP](https://www.rabbitmq.com/web-stomp.html) plugin, but that’s TBD. Rather then spending a lot of time on the request server, it would be better to move over to webSTOMP ASAP. It would also enforce the (strict) data policy for the request server:
-
-The request server ONLY handles data IN from the frontend and OUT to RabbitMQ. 
+![](https://github.com/Teleoscope/Teleoscope/blob/59655087d6a4ff69f4756f9835f213d48fd1025b/images/Screen%20Shot%202022-04-06%20at%201.07.44%20PM.png)
 
 ## Celery and RabbitMQ
 [Celery](https://docs.celeryproject.org/) is the technology that handles concurrency for Teleoscope. Celery workers consume tasks that are in the [RabbitMQ](https://www.rabbitmq.com/) queue. These were chosen after playing around with many other libraries and were chosen for its simplicity and wide adoption. However, they can be a little difficult to wrap your head around to begin with. I strongly suggest playing with toy examples to get your development environment set up.
@@ -190,3 +184,5 @@ For example, work through the [Getting Started](https://docs.celeryproject.org/e
 
 ## MongoDB
 [MonogoDB](mongodb.com/) is a no-SQL database that uses JSON-like objects to store data. It was chosen after playing around with SQL databases that weren't quite doing the trick. MongoDB has good cross-platform support (e.g., we use [pymongo](https://pymongo.readthedocs.io/en/stable/) and [plays well with NextJS](https://www.mongodb.com/developer/how-to/nextjs-with-mongodb/)). You'll want to install [MongoDB Compass](https://www.mongodb.com/products/compass) to help inspect the database, debug connections, and more.
+
+## Connecting the Front and Backend
