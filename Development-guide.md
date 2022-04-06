@@ -175,7 +175,8 @@ export default function MyComponent(props) {
 ```
 
 # Backend
-![](https://github.com/Teleoscope/Teleoscope/blob/1e5f14951c7ceb8f22167e68b6203467cc30e0b2/images/Screen%20Shot%202022-01-19%20at%2010.46.18%20AM.png)
+![](https://github.com/Teleoscope/Teleoscope/blob/a4e4581294b0321dc115f16912ae72e37c35289c/images/Screen%20Shot%202022-04-06%20at%201.07.44%20PM.png)
+
 
 ## Request server
 Right now we’re using a request server (`server.py`) to handle communication between the frontend and the backend. It could likely be eliminated with RabbitMQ’s [webSTOMP](https://www.rabbitmq.com/web-stomp.html) plugin, but that’s TBD. Rather then spending a lot of time on the request server, it would be better to move over to webSTOMP ASAP. It would also enforce the (strict) data policy for the request server:
