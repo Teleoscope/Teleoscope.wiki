@@ -1,6 +1,6 @@
 This page is the specification for the interface standard for capturing program state. Importantly, everything in this standard should be compatible with MongoDB BSON (https://docs.mongodb.com/manual/reference/bson-types/). All state-changing requests need to implement this standard in some way. Exactly how TBD: it could be just to pass a JSON object to the backend, or it could be to implement each field in a HTML query string.
 ***
-
+![](https://github.com/Teleoscope/Teleoscope/blob/b109a96fcf6e20d79caf4d581c39bdf8c66e8f5a/images/Screen%20Shot%202022-04-06%20at%201.48.42%20PM.png)
 :green_circle: means required
 
 :white_circle: means optional
