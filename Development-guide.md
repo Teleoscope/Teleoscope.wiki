@@ -175,7 +175,7 @@ export default function MyComponent(props) {
 ```
 
 # Backend
-![](https://github.com/Teleoscope/Teleoscope/blob/a4e4581294b0321dc115f16912ae72e37c35289c/images/Screen%20Shot%202022-04-06%20at%201.07.44%20PM.png)
+![](https://github.com/Teleoscope/Teleoscope/blob/59655087d6a4ff69f4756f9835f213d48fd1025b/images/Screen%20Shot%202022-04-06%20at%201.10.30%20PM.png)
 
 
 ## Request server
