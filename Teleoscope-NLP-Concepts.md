@@ -12,3 +12,5 @@ A "Teleoscope" borrows from the idea of a telescope. We establish a vector in 51
 We start from the presumption that the user has some idea of what they want to look for, since they've provided Teleoscope with a target corpus. In this case, we used Reddit's "Am I the Asshole" advice forum ([AITA](https://www.reddit.com/r/AmItheAsshole/)) as the target corpus. The mental model is "a researcher who knows some keywords, but not much more than that," (see [Personas](https://github.com/Teleoscope/Teleoscope/wiki/Personas-and-metaphors)). 
 
 When a user has dragged one or more documents into the Workspace, a Teleoscope instance is initialized to the average vector of all the documents. Then, as the user adds more documents to the Workspace, they can choose to reorient the Teleoscope to one or more new documents. This moves the Teleoscope vector closer to the average vector of the selected documents, updating the list of closest documents to the Teleoscope vector.
+
+![](https://github.com/Teleoscope/Teleoscope/blob/2628b11ce1e51d1a05214613003d0c8ad4e164b5/images/Screen%20Shot%202022-04-12%20at%203.01.32%20PM.png)
