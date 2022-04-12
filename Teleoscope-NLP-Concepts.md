@@ -15,7 +15,7 @@ When a user has dragged one or more documents into the Workspace, a Teleoscope i
 
 ![](https://github.com/Teleoscope/Teleoscope/blob/2628b11ce1e51d1a05214613003d0c8ad4e164b5/images/Screen%20Shot%202022-04-12%20at%203.01.32%20PM.png)'
 
-# Why this metaphor
+# Why the telescope metaphor
 The exploratory metaphor of a telescope was refined and chosen as most appropriate for the first stage of building the Teleoscope tool. This was after considering and implementing other models and metaphors. For example, we started with a keyword-based search design, where we expected users to manipulate the model via lists of keywords. This grew into the concept of generating many small models to classify documents based on user input. Although we found this to be intuitive from a computational perspective, we found it difficult to explain or predict consistent output. 
 
 We decided that _reproducibility_ and _explainability_ were two top priorities for the full tool. Therefore, we refined the interactions to be as simple as possible, mirroring the qualitative research process of grouping documents into themes. For this version of the tool, it simply moves towards or away from example documents. As users read more, they refine their topics by grouping documents together and reorienting a Teleoscope instance.
