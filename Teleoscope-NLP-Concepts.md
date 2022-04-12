@@ -4,3 +4,7 @@ Thanks to Alamjeet for being the main driver behind the concept and implementati
 # Encoding sentences
 ![](https://github.com/Teleoscope/Teleoscope/blob/0743aca30188b2cdb5a3b2a74d406f28e0c34256/images/Screen%20Shot%202022-04-12%20at%202.11.08%20PM.png)
 Teleoscope's fundamental premise is that we can encode any document as a high-dimensional vector by feeding it into an already-existing neural network model (in this case, the [Universal Sentence Encoder](https://towardsdatascience.com/use-cases-of-googles-universal-sentence-encoder-in-production-dd5aaab4fc15#:~:text=The%20Universal%20Sentence%20Encoder%20encodes,publicly%20available%20in%20Tensorflow%2Dhub.)). This was chosen because it is a corpus-independent model that gives consistent 512-dimensional encodings. Although we may not know the meaning of these dimensions, it at least fulfills a requirement that documents that are spatially close will share some semantic association. 
+
+A "Teleoscope" borrows from the idea of a telescope. We establish a vector in 512-dimensional space, then start adjusting the angle according to user input. Documents that are close to the Teleoscope are shown to the user as high-ranked documents. Similarity is simply angular distance to the Teleoscope.
+
+# The Teleoscope Workflow
