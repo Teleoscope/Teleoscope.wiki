@@ -8,4 +8,6 @@ Teleoscope's fundamental premise is that we can encode any document as a high-di
 A "Teleoscope" borrows from the idea of a telescope. We establish a vector in 512-dimensional space, then start adjusting the angle according to user input. Documents that are close to the Teleoscope are shown to the user as high-ranked documents. Similarity is simply angular distance to the Teleoscope.
 
 # The Teleoscope Workflow
-We start from the presumption that the user has some idea of what they want to look for, since they've provided Teleoscope with a target corpus. In this case, we used Reddit's "Am I the Asshole" advice forum ([AITA](https://www.reddit.com/r/AmItheAsshole/)).
+![](https://github.com/Teleoscope/Teleoscope/blob/1680a493b20a9ebf67a2fa3695645d6c4500c0de/images/Screen%20Shot%202022-04-12%20at%202.43.18%20PM.png)
+We start from the presumption that the user has some idea of what they want to look for, since they've provided Teleoscope with a target corpus. In this case, we used Reddit's "Am I the Asshole" advice forum ([AITA](https://www.reddit.com/r/AmItheAsshole/)) as the target corpus. The mental model is "a researcher who knows some keywords, but not much more than that," (see [Personas](https://github.com/Teleoscope/Teleoscope/wiki/Personas-and-metaphors)). 
+
