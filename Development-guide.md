@@ -68,21 +68,20 @@ Where `api/<the kind of object of interest>/index.js` gets the full collection (
 
 ```
 frontend/components
-├── Workspace.js
-│   ├── DocSet.js
-│   │   ├── StoryCard.js
-│   │   │   └── TextReader.js
-│   │   │       └── TextAction.js
-│   │   │
-│   │   ├── SearchBar.js
-│   │   │
-│   │   └── PostList.js
-│   │       └── PostListItem.js
-│   │
-│   ├── DocSetLabel.js
-│   └── MenuBar.js
-│
-└── Notes.js (cross-cutting)
+└── Workspace.js
+   ├── LeftMenu.js
+   │   └── PostList.js
+   │            └── PostListItem.js
+   │ 	            └── Note.js
+   ├── DocSet.js
+   │   └── PostList.js
+   │       └── PostListItem.js
+   │ 	            └── Note.js
+   │
+   ├── WorkspaceItem.js 
+   │ 	            └── Note.js
+   │
+   └── TopBar.js
 ```
 This structure is for the current design iteration, but will likely change for the next. However, it's useful to look at the current component structure to get an idea of how to design for the next iteration. 
 
