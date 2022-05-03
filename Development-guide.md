@@ -8,6 +8,8 @@ For this project, we'll be using the following standard workflow:
 5. Merge `main` into your branch (not the other way around!). Deal with any merge conflicts. Go to (3) until no errors or conflicts remain.
 6. Make a pull request into `main`. Tag whomever you would like to review it.
 7. The OTHER person reviews your code, and, if it's reasonable code, merges into `main`.
+8. Close the issues you were working on.
+9. Write new issues if needed.
 
 Your job is to stay active with `main` and with each other. For an idea of frequency, you should be making pull requests daily. If you're working on a feature that has ANY interdependency with others, it is essential that you regularly ensure the coherence of your code by doing this.
 
