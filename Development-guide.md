@@ -13,6 +13,7 @@ For this project, we'll be using the following standard workflow:
 
 Your job is to stay active with `main` and with each other. For an idea of frequency, you should be making pull requests daily. If you're working on a feature that has ANY interdependency with others, it is essential that you regularly ensure the coherence of your code by doing this.
 
+Here's a good reading on branch management: [Branching guide](https://gist.github.com/digitaljhelms/4287848).
 
 # Frontend
 
