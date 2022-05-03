@@ -1,3 +1,17 @@
+# Workflow
+For this project, we'll be using the following standard workflow:
+
+1. Absolutely every change to the repo needs a corresponding issue.
+2. Create a new branch with `<first initial><last initial>_<short isssue name>`, e.g., `pb_menufix`.
+3. Make your changes on the new branch.
+4. Run any automated tests. Fix any errors.
+5. Merge `main` into your branch (not the other way around!). Deal with any merge conflicts. Go to (3) until no errors or conflicts remain.
+6. Make a pull request into `main`. Tag whomever you would like to review it.
+7. The OTHER person reviews your code, and, if it's reasonable code, merges into `main`.
+
+Your job is to stay active with `main` and with each other. For an idea of frequency, you should be making pull requests daily. If you're working on a feature that has ANY interdependency with others, it is essential that you regularly ensure the coherence of your code by doing this.
+
+
 # Frontend
 
 The frontend is based in [NextJS](https://nextjs.org/), which is effectively an optimized [React](https://reactjs.org/) framework. If you don’t have a lot of experience with React, it can be a confusing at first. The most important parts of React to understand are the **virtual DOM/component lifecycle** and the forced **unidirectional dataflow**.
