@@ -1,4 +1,4 @@
-Posts to be imported should be in a json format and placed under the posts folder (1 post/file)
+Posts to be imported should be in a json format and placed under the posts/ folder (1 post/file)
 (The script allows for custom folder too)
 
 
