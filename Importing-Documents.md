@@ -10,4 +10,4 @@
 `python3 backend/import_posts.py -d <dir-path>`
 
 
-*** Only json files are supported ***
+***Only json files are supported***
