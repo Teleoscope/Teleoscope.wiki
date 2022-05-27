@@ -5,7 +5,9 @@ Posts to be imported should be in a json format and placed under the posts/ fold
 
 
 # Usage
-Run the celery worker using `celery -A tasks worker --loglevel=INFO -c <Num-of-workers>`
+- Run the celery worker using `celery -A tasks worker --loglevel=INFO -c <Num-of-workers>`
+- `cd backend`
+
 
 1. **Importing a single document**:
 `python3 backend/import_posts.py -f <Path-to-file>`
