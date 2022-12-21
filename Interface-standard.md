@@ -388,7 +388,7 @@ The `history` field of a `note` document has the following format:
 
 ## register_account
 ### User Effect
-- ADDS a newly registered user to user's collection.
+- ADDS a newly registered user to MongoDB users collection.
 
 ### Example request
 | item         | required       | description                                                        |
