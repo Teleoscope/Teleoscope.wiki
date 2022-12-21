@@ -239,8 +239,8 @@ The `history` field of a `group` document has the following format:
 {
    userid: "637ee569d1259b1565f7e97e",   // An integer representing ObjectId's of the user that copied the group
    label: "wifi", // A string representing the subject of the documents in the group
-   session_id: "62def9d935ecd3b417093c78",   // An integer representing the ObjectId of a session 
    group_id: 62def9d935ecd3b417093c78,   // An integer representing the ObjectId of a group to be copied
+   session_id: "62def9d935ecd3b417093c78",   // An integer representing the ObjectId of a session 
 }
 ```
 
