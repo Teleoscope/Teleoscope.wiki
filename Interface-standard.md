@@ -111,9 +111,10 @@ The `history` field of a session object has the following format:
 
 ## add_user_to_session
 ### User Effect
-- ADDS a user as a contributor to a session object in MongoDB. 
+- ADDS a user as a contributor to the userlist in a session object in MongoDB. 
 - A session is associated with a user.
-- session linked to a user can be indexed using a dropdown menu on the frontend.
+- Added user now has full real/write access to a session.
+- Session linked to a user can be indexed using a dropdown menu on the frontend.
 
 ### Example request
 | item         | required       | description                                                        |
@@ -236,7 +237,7 @@ The `history` field of a `group` document has the following format:
 
 ## copy_group
 ### User Effect
-- COPIES a document in the `groups` table in MongoDB.
+- DUPLICATES a document in the `groups` table in MongoDB.
 - A `group` document is associated with a session.
 - Created `group` document linked to a session can be indexed using a dropdown menu on the frontend.
 
