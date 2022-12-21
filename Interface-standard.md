@@ -9,16 +9,21 @@ Below is a list of requests supported by the interface. Mandatory prerequisite f
 
 | request                                 | prerequisites                | description                                                   |
 |-----------------------------------------|------------------------------|---------------------------------------------------------------|
-[initialize_session](#initialize_session) | `username`                   | creates a new session associated with the specified user      |
-[save_UI_state](#save_UI_state)           | `session_id`, `history_item` | updates a session's history with current UI state             |
-[intialize_teleoscope](#initialize_teleoscope) | `session_id`, `search_term` | creates a new teleoscope associated with the specified session
+[initialize_session](#initialize_session) | `userid`, `label`, `color`    | creates a new session associated with the specified user      |
+[save_UI_state](#save_UI_state)   | `userid`, `session_id`, `bookmarks`, `windows` | updates a session's history with current UI state             |
+[add_user_to_session](#add_user_to_session)    | `userid`, `contributor`, `session_id`            | add new user to session's userlist
+[intialize_teleoscope](#initialize_teleoscope) | `userid`, `session_id` | creates a new teleoscope associated with the specified session
 [save_teleoscope_state](#save_teleoscope_state) | `_id`, `history_item`      | updates a teleoscope's history with new teleoscope state
-[add_group](#add_group)                    | `session_id`, `label`, `color` | creates a new group associated with a session
-[add_post_to_group](#add_post_to_group)    | `group_id`, `post_id`            | adds a post to a group
-[remove_post_from_group](#remove_post_from_group) | `group_id`, `post_id`     | removes a post from a group
+[add_group](#add_group)                    | `userid`, `session_id`, `label`, `color` | creates a new group associated with a session
+[copy_group](#copy_group)    | `userid`, `label`, `group_id`, `session_id`            | copies a group
+[add_document_to_group](#add_document_to_group)    | `group_id`, `document_id`            | adds a document to a group
+[remove_document_from_group](#remove_document_from_group) | `group_id`, `document_id`     | removes a document from a group
 [update_group_label](#update_group_label)       | `group_id`, `label`         | updates the label of a group
-[add_note](#add_note)                       | `post_id`                       | creates a new note associated with a specific post
-[update_note](#update_note)                 | `post_id`, `content`            | updates the content of a note
+[add_note](#add_note)                       | `document_id`                       | creates a new note associated with a specific post
+[update_note](#update_note)                 | `document_id`, `content`            | updates the content of a note
+[cluster_by_groups](#cluster_by_groups)     | `group_id_strings`, `session_oid`      | cluster documents using user-provided group ids
+[register_account](#register_account)  | `firstName`, `lastName`, `password`, `username` | adds a newly registered user to users collection
+
 
 ## initialize_session
 ### User Effect
