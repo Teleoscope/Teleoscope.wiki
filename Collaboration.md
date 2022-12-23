@@ -1,1 +1,5 @@
 ### Designing User Authentication for Collaboration
+
+## Introduction
+Identifying pertinent themes and conclusions in text-based datasets, such as Reddit forums, transcripts, and research papers, requires the time-consuming technique of document analysis, which is frequently used in qualitative studies. A careful balance must be struck between automating text-based analysis and providing options for the user or researcher to direct how codes or themes are suggested, allowing them to retain control over their interpretive lens. This is true when developing a tool to assist in data mining such as datasets for codes or themes. 
+With support for the full range of user personas involved in literature reviews and qualitative research techniques, including exploratory users, users with general search keywords in mind, and users looking for specific documents, the Teleoscope project aims to fill this gap in tooling for qualitative researchers. It does this by utilizing NLP techniques to provide a UI for filtering down a large number of documents to guide qualitative analysis.
