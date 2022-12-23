@@ -42,3 +42,52 @@ React Form Hooks - Within this API, the workflow uses useForm, which is a custom
 - A custom API was built to call user data from MongoDB in order to authenticate User logins. This is done through the [authenticate].js API. 
 ### BcryptJS 
 - Besides incorporating a salt to protect against rainbow table attacks, bcrypt is an adaptive function: over time, the iteration count can be increased to make it slower, so it remains resistant to brute-force search attacks even with increasing computation power. While bcrypt.js is compatible with the C++ bcrypt binding, it is written in pure JavaScript, and this is slower (about 30%), effectively reducing the number of iterations that can be processed in an equal time span. The maximum input length is 72 bytes and the length of generated hashes is 60 characters. The solution could not incorporate the normal bcrypt API because there is then produced an fs error. Bcrypt is designed based on the blowfish cipher. https://github.com/dcodeIO/bcrypt.js 
+
+## User Authentication Implementation
+### File Structure
+> frontend
+…
+	> components
+		> Cluster
+		> Context
+		> Documents
+		> Login
+			> Layout
+index.js
+Layout.jsx	
+			> RegisteredUsers
+				AddEdit.jsx
+				index.js
+				Layout.jsx
+				Registration.jsx
+				RegistrationPage.js
+			Alert.jsx
+			index.js
+			Link.jsx
+			LoginForm.jsx
+			Nav.jsx
+			NavLink.jsx
+			Spinner.jsx
+		> Posts 
+		…
+	> helpers
+		> api
+			jwt-middleware.js
+	…
+	> pages
+		> account
+			login.jsx
+			register.jsx
+		> api
+			> authenticate
+				[authenticate].js
+				index.js
+	…
+	> services
+		alert.service.js
+		index.js
+		user.service.js
+	> stores
+	…
+	> util
+		authenticate.js
