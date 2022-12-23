@@ -17,7 +17,7 @@ Following this, when approaching an appropriate level of security it is importan
 
 | Security Level  | User Registration | Authentication  | Analytics (all will have it) |
 | ------------- | ------------- | ------------- | ------------- |
-| Open  | Anyone Web Portal  | In this instance, we might consider the case where we do not need authentication at all. The goal for this one is to have people interact with the product and see how they use it, and may be seen as a barrier. We would want to have cookies on their computer for some data collection (check how they are using the tool within history)  | Content Cell  |
-| Closed  | Only via script against DB (disabling the feature through some programmatic way)  | Content Cell  | Content Cell  |
-| Semi  | Anyone via web until disabled  | Content Cell  | Content Cell  |
+| Open  | Anyone Web Portal  | In this instance, we might consider the case where we do not need authentication at all. The goal for this one is to have people interact with the product and see how they use it which may be seen as a barrier. We would want to have cookies on their computer for some data collection (check how they are using the tool within history)  | Not Real ids  |
+| Closed  | Only via script against DB (disabling the feature through some programmatic way)  | yes  | Real ids  |
+| Semi  | Anyone via the web until disabled  | Possibly (depends on the degree of semi-structured study)  | Reals ids  |
 
