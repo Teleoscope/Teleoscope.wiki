@@ -45,13 +45,13 @@ React Form Hooks - Within this API, the workflow uses useForm, which is a custom
 
 ## User Authentication Implementation
 ### File Structure
-> frontend
+- frontend
    …
-   > components
-      > Cluster
-      > Context
-      > Documents
-      > Login
+   - components
+      - Cluster
+      - Context
+      - Documents
+      - Login
 			> Layout
                           index.js
 Layout.jsx	
