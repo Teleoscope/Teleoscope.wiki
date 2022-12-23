@@ -98,7 +98,9 @@ In the backend there were no additional folders or files created, there were add
 ### Frontend:
 #### Login 
 To begin with, in the Frontend we can examine the implementation of _app.js, which permits whether a URL path is valid in reference to a user login. 
+
 <img width="612" alt="Screen Shot 2022-12-22 at 8 54 50 PM" src="https://user-images.githubusercontent.com/68562756/209273513-d59988e7-61a2-4c53-b68a-2f4b8756f0db.png">
+
 The reason for developing the function authCheck(URL) is to have the inability for a user to redirect themselves to the Teleoscope main workspace without logging in and verifying their credentials. This poses a security risk in cases where sensitive data is attached to a certain pre-populated Teleoscope session as well as presenting the requirement for user registration. To provide an example, if a user runs the program locally on their machine and input “localhost:3000” they will be redirected to our login page at  “localhost:3000/account/login”. The heart of this file is the function authCheck(URL)which takes in a URL and checks to see if it is valid against the list. The current implementation has the valid paths known under the variable name const publicPaths = ['/account/login', '/account/register', '/'];. Where ‘/’ is considered a valid path (for testing). The ‘/’ path should only be added when the user has valid credentials when logging in. A solution in development is creating a store that holds the publicPaths, adding and deleting ‘/’ from the array when the user logs in and logs out. For pages associated with user authentication, _app.js uses next’s router functionality, which enables the program to switch between pages, the ones in use are login and registration screens. 
 In Logins there are two main functions for handling the authentication of users, async function handleFetch(username, password)and function onSubmit({ username, password }. The purpose that these functions hold is relevant to sending user data to our helper authenticate.js file. The onSubmit({ username, password })function’s purpose is derived from handling the user data that is submitted when the form is completed by a user. In this event, when the user mouse clicks the login button, the username and password are passed in as parameters as they are needed to help verify whether a user is valid. The purpose for handleFetch(username, password) lies in the sole reason that when calling const data = await fetch(`/API/authenticate/${username}`); in onSubmit, the data returns nulls and creates the case where we are unable to authenticate the user. This led to the extraction of the fetch logic to be created into a new function.
  
@@ -110,6 +112,26 @@ On submit is called when the user submits their login form filled with appropria
 
 In calling our custom authenticate API, we retrieve the information using the provided username imputed by the user. In the finished implementation, there should be database testing to only allow unique usernames. As handled in the handleFetch and /util/authenticate, a user is tested to exist through whether or not there is any data returned from the API call. In the case that there is not, then the user will be null and return the user to the empty login page with an error message. In the case where the user is not null, we then test the inputted password against the hashed password in the database. 
 
+<img width="621" alt="Screen Shot 2022-12-22 at 8 57 19 PM" src="https://user-images.githubusercontent.com/68562756/209273737-878513fa-1e01-4eb5-a4a0-cf58e694d1e3.png">
 
+Recommendation for future implementation: the space where the conditional statement is considered true would be home for the logic to update the publicPath variable. Previously, there were tests to use React cookies to save the data, however, those were not fully implemented and remain a valid option as well. Once logged in, the router routes the user to the main ‘/’ page which is run by index.js. This file starts the heart of the program by running the workspace and initializing the stores, cookies, and SWR. 
 
+#### Registration 
+Registration begins similarly to Login in that the path to the registration UI is set as a valid path in the publicPath variable found in _app.js. The route to registration begins with /pages/accounts/register.jsx which wraps the actual logic in a store and then runs /components/Login/RegisterUser/Registration.jsx. With the switch from a more functional component-based design to that of a class structure in stomp.ts, wrapping of register.jsx is no longer an essential functionality and can be simplified to just host all the code currently in Registration.jsx to register.jsx. There exists a validation schema using the yup API requiring every field to have an input and an extra restriction for passwords which requires that field to be at least six characters long. The jsx code consists of an HTML form tag and is handled by useForm from react-hook-form. On submit, the registration form takes the user information and sends it to our stomp.ts file. 
 
+#### Stomp.ts 
+The user information is destructured into its four parts in the register_account(jsonData: any)function. The passcode is then hashed using salt, and the rest of the data is packaged inside the body and published with its task label to rabbitMQ for the backend to pick it up for the further organization and pushing.
+
+<img width="308" alt="Screen Shot 2022-12-22 at 8 58 49 PM" src="https://user-images.githubusercontent.com/68562756/209273869-8280aa2d-0e7c-4598-83ca-95c3b56efe4f.png">
+
+The current implementation is lacking the field for token generation, this is because the previous implementation tested out storing tokens on the client side. However, the code for generating the token can be found ./frontend/helpers/api/jwt-middleware.js. As discussed before there exist multiple implementations for User Authentication based on user demographic. Tokens are used for those that require registration. To add a token, a request is made to jwtMiddleware to generate a token. This token can then be created as a kwargs within Stomp.ts and sent to be packaged in 
+
+<img width="464" alt="Screen Shot 2022-12-22 at 8 59 50 PM" src="https://user-images.githubusercontent.com/68562756/209273961-fea8e3f9-f399-4260-8624-3c5f0e32b666.png">
+a task. 
+
+### Backend: 
+#### Dispatch.py
+A task was created for the register account in order to organize the relevant data and send that package to MongoDB. This task assigns the kwargs that were sent from Stomp.ts to the "register_account" task for later distribution to tasks.py. Any callable can be used to create the class known as a task. In that it specifies both what occurs when a task is called (sends a message) and what transpires when a worker gets that message, it serves two distinct functions. 
+Every task class has a distinct name, which is used in messages to help the worker identify the appropriate function to call. 
+Prior to a worker acknowledging a task message, the message remains in the queue. A worker can reserve a lot of messages in advance, and even if the worker is killed for whatever cause (such as a power outage), another worker will receive the messages.
+	https://docs.celeryq.dev/en/stable/userguide/tasks.html
