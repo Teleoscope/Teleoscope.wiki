@@ -17,6 +17,7 @@ Following this, when approaching an appropriate level of security it is importan
 
 | Security Level  | User Registration | Authentication  | Analytics (all will have it) |
 | ------------- | ------------- | ------------- | ------------- |
-| Content Cell  | Content Cell  | Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+| Open  | Anyone Web Portal  | Content Cell  | Content Cell  |
+| Closed  | Only via script against DB (disabling the feature through some programmatic way)  | Content Cell  | Content Cell  |
+| Semi  | Anyone via web until disabled  | Content Cell  | Content Cell  |
 
