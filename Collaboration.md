@@ -46,48 +46,48 @@ React Form Hooks - Within this API, the workflow uses useForm, which is a custom
 ## User Authentication Implementation
 ### File Structure
 - frontend
-   …
+   - …
    - components
       - Cluster
       - Context
       - Documents
       - Login
-			> Layout
-                          index.js
-Layout.jsx	
-			> RegisteredUsers
-				AddEdit.jsx
-				index.js
-				Layout.jsx
-				Registration.jsx
-				RegistrationPage.js
-			Alert.jsx
-			index.js
-			Link.jsx
-			LoginForm.jsx
-			Nav.jsx
-			NavLink.jsx
-			Spinner.jsx
-		> Posts 
-		…
-	> helpers
-		> api
-			jwt-middleware.js
-	…
-	> pages
-		> account
-			login.jsx
-			register.jsx
-		> api
-			> authenticate
-				[authenticate].js
-				index.js
-	…
-	> services
-		alert.service.js
-		index.js
-		user.service.js
-	> stores
-	…
-	> util
-		authenticate.js
+	- Layout
+           - index.js
+           - Layout.jsx	
+        - RegisteredUsers
+	   - AddEdit.jsx
+	   - index.js
+	   - Layout.jsx
+	   - Registration.jsx
+	   - RegistrationPage.js
+	- Alert.jsx
+	- index.js
+	- Link.jsx
+	- LoginForm.jsx
+	- Nav.jsx
+	- NavLink.jsx
+	- Spinner.jsx
+   - Posts 
+   - …
+   - helpers
+      - API
+        - jwt-middleware.js
+   - …
+   - pages
+      - account
+        - login.jsx
+        - register.jsx
+      - API
+        - authenticate
+           - [authenticate].js
+	   - index.js
+   - …
+   - services
+      - alert.service.js
+        - index.js
+	- user.service.js
+   - stores
+   - …
+   - util
+      - authenticate.js
