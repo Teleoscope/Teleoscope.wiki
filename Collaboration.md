@@ -1,1 +1,1 @@
-As a program, Teleoscope creates a more efficient process for users within a research environment. Just as collaboration within research groups is an inherent quality of working with a team, it should be so that this feature is also reflected within Teleoscope. As seen in the proposed structures for collaboration, a team has the resources to better organize their collaborative efforts to reach higher quality qualitative analysis that deviates less from any initial intuition from which the team started with. 
+###Designing User Authentication for Collaboration
