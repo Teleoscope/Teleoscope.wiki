@@ -21,3 +21,24 @@ Following this, when approaching an appropriate level of security it is importan
 | Closed  | Only via script against DB (disabling the feature through some programmatic way)  | yes  | Real ids  |
 | Semi  | Anyone via the web until disabled  | Possibly (depends on the degree of semi-structured study)  | Reals ids  |
 
+## Technologies Used for User Authentication
+### React 
+- As can be seen in the Teleoscope Development guide, the front end is written in NextJS, which is an optimized React framework. The style of React we use in our codebase is slightly different, but this document gives you enough information to talk about React and how our frontend works, and will also allow you to read most of the frontend components of our codebase. (React Form Hooks)
+Global variables behave strangely in React development, which may be challenging for developers accustomed to writing programs in differently structured languages like Java. The idea behind React is that the page is constantly being re-rendered. As a result, variables might be reinitialized unless you include some particular logic that maintains the variable's state between renderings. That is the main driving force for hooks.
+### SWR 
+- You'll notice certain lines based on the SWR Hook library when you begin to read the source. SWR only collects outdated information that is displayed on the screen once a revalidated request is made. The updated data is then shown when it returns.
+### StompTS 
+- This is the library that we employ to offer a web socket connection from the browser to RabbitMQ. It establishes a protocol (a uniform, standardized format) for sending messages containing JSON objects. It enables our system to communicate with the defined API by communicating with RabbitMQ.
+### RabbitMQ 
+- Every technology product, as you're starting to realize, needs to use an overused word to get search engine success, and RabbitMQ is no exception. Our stack's message/request broker, RabbitMQ, transmits requests to our task queue, which handles them.
+### Celery
+- Our distributed task queue that handles requests is called Celery. A message request is made over StompTS to RabbitMQ as something is clicked on the front end, such as to start a new Teleoscope instance, and RabbitMQ then sends it to Celery. Because we employ two queues in our slightly unusual Celery design, the first messages must be processed in a Python file named dispatch.py before running the tasks.py file's backend logic. 
+### MongoDB 
+- MongoDB is the database of choice for this project. This is where all the backend processing that alters stateful behavior is stored, and it is lightweight, versatile, and powerful. After that, the front end reads from MongoDB to render various aspects.
+### Yup API 
+- Yup is a JavaScript schema builder for value parsing and validation. Define a schema, transform a value to match, validate the shape of an existing value, or both. Yup schemas are extremely expressive and allow modeling complex, interdependent validations, or value transformations. Yup’s purpose within the codebase is to create a set of input rules that the user has to follow in order to successfully submit registration and login information.
+React Form Hooks - Within this API, the workflow uses useForm, which is a custom hook for managing forms with ease. It takes one object as an optional argument. By default, input will be retained when input is removed. 
+### Custom Apis 
+- A custom API was built to call user data from MongoDB in order to authenticate User logins. This is done through the [authenticate].js API. 
+### BcryptJS 
+- Besides incorporating a salt to protect against rainbow table attacks, bcrypt is an adaptive function: over time, the iteration count can be increased to make it slower, so it remains resistant to brute-force search attacks even with increasing computation power. While bcrypt.js is compatible with the C++ bcrypt binding, it is written in pure JavaScript, and this is slower (about 30%), effectively reducing the number of iterations that can be processed in an equal time span. The maximum input length is 72 bytes and the length of generated hashes is 60 characters. The solution could not incorporate the normal bcrypt API because there is then produced an fs error. Bcrypt is designed based on the blowfish cipher. https://github.com/dcodeIO/bcrypt.js 
