@@ -1,4 +1,4 @@
-### Designing User Authentication for Collaboration
+# Designing User Authentication for Collaboration
 
 ## Introduction
 Identifying pertinent themes and conclusions in text-based datasets, such as Reddit forums, transcripts, and research papers, requires the time-consuming technique of document analysis, which is frequently used in qualitative studies. A careful balance must be struck between automating text-based analysis and providing options for the user or researcher to direct how codes or themes are suggested, allowing them to retain control over their interpretive lens. This is true when developing a tool to assist in data mining such as datasets for codes or themes. 
