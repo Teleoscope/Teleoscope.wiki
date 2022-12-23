@@ -124,10 +124,10 @@ The user information is destructured into its four parts in the register_account
 
 <img width="308" alt="Screen Shot 2022-12-22 at 8 58 49 PM" src="https://user-images.githubusercontent.com/68562756/209273869-8280aa2d-0e7c-4598-83ca-95c3b56efe4f.png">
 
-The current implementation is lacking the field for token generation, this is because the previous implementation tested out storing tokens on the client side. However, the code for generating the token can be found ./frontend/helpers/api/jwt-middleware.js. As discussed before there exist multiple implementations for User Authentication based on user demographic. Tokens are used for those that require registration. To add a token, a request is made to jwtMiddleware to generate a token. This token can then be created as a kwargs within Stomp.ts and sent to be packaged in 
+The current implementation is lacking the field for token generation, this is because the previous implementation tested out storing tokens on the client side. However, the code for generating the token can be found ./frontend/helpers/api/jwt-middleware.js. As discussed before there exist multiple implementations for User Authentication based on user demographic. Tokens are used for those that require registration. To add a token, a request is made to jwtMiddleware to generate a token. This token can then be created as a kwargs within Stomp.ts and sent to be packaged in a task. 
 
 <img width="464" alt="Screen Shot 2022-12-22 at 8 59 50 PM" src="https://user-images.githubusercontent.com/68562756/209273961-fea8e3f9-f399-4260-8624-3c5f0e32b666.png">
-a task. 
+
 
 ### Backend: 
 #### Dispatch.py
@@ -135,3 +135,17 @@ A task was created for the register account in order to organize the relevant da
 Every task class has a distinct name, which is used in messages to help the worker identify the appropriate function to call. 
 Prior to a worker acknowledging a task message, the message remains in the queue. A worker can reserve a lot of messages in advance, and even if the worker is killed for whatever cause (such as a power outage), another worker will receive the messages.
 	https://docs.celeryq.dev/en/stable/userguide/tasks.html
+
+<img width="464" alt="Screen Shot 2022-12-22 at 9 00 59 PM" src="https://user-images.githubusercontent.com/68562756/209274077-e3e306d0-87cf-4b89-8de7-018c54a80fed.png">
+
+#### Tasks.py 
+Below is the implementation of the register_account(*arg, **kwargs)function in tasks.py. The purpose of this function is to send a user’s registered account information to MongoDB. The function creates an object that holds all the fields of information on the registration page, including a creation time, session, and action. For example, if you were to want to add a field to this object there would be a couple of considerations that you would want to check off. The first being, where is the origin of this data. For instance, the origin of firstName comes from the user, while creation time comes from the DateTime function. Take the case that we wanted to add a token and the expiry date, first, we would want to understand where the data is originating. The token is generated in Stomp.ts and sent within the kwargs. In order to retrieve that data we need to make sure it is represented within dispatch.py. Currently, if we look up, there is no category for a token, so corresponding to the data sent with Stomp.ts we would add an entry for the token. This enables us to access that data from the **kwargs parameter in the register_account(*arg, **kwargs)function. From here we can assign a variable to our token, token = kwargs["token"], and input it into the object that will be sent to mongoDB. 
+
+<img width="464" alt="Screen Shot 2022-12-22 at 9 02 34 PM" src="https://user-images.githubusercontent.com/68562756/209274230-d060dc82-1bfe-44a3-b711-65fef98e0a05.png">
+<img width="462" alt="Screen Shot 2022-12-22 at 9 02 49 PM" src="https://user-images.githubusercontent.com/68562756/209274253-7363522a-589f-4d6b-aef2-7d661c526fdd.png">
+
+To finish the function, we commit the transaction session through the use of 
+utils.commit_with_retry(transaction_session).
+
+
+
