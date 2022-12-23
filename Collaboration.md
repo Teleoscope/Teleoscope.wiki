@@ -14,3 +14,8 @@ The overall goal of Teleoscope user authentication is to provide appropriate sec
 
 The process of User Authentication begins with registration. A user inputs the required data and pipes to Stomp.ts for bcrypt salt and hashing, along with attaching a token. There needs to be an update to the current User Authentication implementation that allows users to add their group’s unique secret. Stomp.ts then offers a web socket connection to our RabbitMQ server, our stack's message/request broker, RabbitMQ, transmits requests to our task queue, Celery, which handles them. Stomp.ts uses RabbitMQ to send data to our backend dispatch.py and tasks.py where tasks are created and dispatched to MongoDB. The information is stored under the user’s collection. Here the login authentication system collects a user’s credentials and sends them to util/authenticate.js to compare passcodes and verify tokens. 
 Following this, when approaching an appropriate level of security it is important to cater to the user base, where there can be different implementations based on who uses Teleoscope. The three main considerations are open (for users on AITA data), closed (closed studies), and semi (a middle case of a non-structured user study. 
+
+| Security Level  | Second Header | Authentication | Analytics (all of them will have it) |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
