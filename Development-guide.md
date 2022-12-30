@@ -203,11 +203,15 @@ For example, work through the [Getting Started](https://docs.celeryproject.org/e
 
 ## Developing a new API call and UX feature
 
+In this example, I extend the project to allow user collaboration. 
+
+The model for collaboration the team settled on was one that would be simple yet effective. A user can add another user to their session. By doing so, multiple users can have read and write access to the same session and can collaborate on the same session objects. 
+
 The first step in developing the collaboration model was to extend the existing data design of the session object. When I began working on the project, sessions were associated with the user that created it, and by a label representing the session's object ID. 
 
 I wanted to begin by creating distinctions between sessions to make testing easier. Session labels are a randomly generated one-word string and are visually distinguished by generating a random colour. These are generated on the frontend in TopBar.js and passed to the API via [initialize_session()](https://github.com/Teleoscope/Teleoscope/wiki/Interface-standard#initialize_session). The initialize_session() API call writes a new session to the database, including the random label and colour arguments.
 
-![](https://github.com/Teleoscope/Teleoscope/blob/dev-demo-1.png)
+![](https://github.com/Teleoscope/Teleoscope/images/dev-demo-1.png)
 
 The image on the left depicts a session object in the database. The label and colour attributes are stored in a history object. The image on the right depicts a session on the interface.
 
@@ -216,21 +220,21 @@ To support the assignment of multiple users to a session, I changed the ‘user�
 - ‘contributors’ - an array of user IDs that have been added to collaborate on the session
 These database design changes were done in the creation of a session under the initialize_session() request.
 
-![](https://github.com/Teleoscope/Teleoscope/blob/dev-demo-2.png)
+![](https://github.com/Teleoscope/Teleoscope/images/dev-demo-2.png)
 
 The above shows a session object. This time focusing on the new ‘userlist’ field with its associated ‘owner’, and ‘contributors’ keys.
 
 Having set up the session object to handle multiple user assignments, I then created an API call for a user to add a collaborator to their session. A user should be able to add another user to their session, such that the other user can access said session from their session list. Thus, the key components are: who is being added and what session are they being added to. These aforementioned components will be identified on the frontend, and passed as arguments to be processed on the backend.
 
-All of the frontend code is implemented in TopBar.js. I added a button titled ‘Add User to Session’ that prompts a dialogue component. The dialogue component has a drop-down form with the helper titled ‘Select User’, a cancel button to exit, and a submit button titled ‘Add’. The drop-down form is populated with the username of every user available on the database. Upon selecting a user from the form, pressing ‘Add’ sends off a backend request containing the ID of the session that is active, and the username of said user (that was selected). 
+All of the frontend code is implemented in TopBar.js. I added a button titled ‘Add User to Session’ that prompts a dialogue component. The dialogue component has a drop-down form with the helper titled ‘Select User’, a cancel button to exit, and a submit button titled ‘Add’. The drop-down form is populated with the username of every user available on the database. Upon selecting a user from the form, pressing ‘Add’ sends off a backend request containing the active session's ID and the username of said user (that was selected). 
 
-![](https://github.com/Teleoscope/Teleoscope/blob/dev-demo-3.png)
+![](https://github.com/Teleoscope/Teleoscope/images/dev-demo-3.png)
 
 The images above depict the interface's ‘Add User to Session’ feature. 
 
 The backend request that is submitted is passed to the API via [add_user_to_session()](https://github.com/Teleoscope/Teleoscope/wiki/Interface-standard#add_user_to_session). The objective of this task is to write to the database in two ways. First, we look up the session in question and push the user that is being added to the array of collaborators in the session’s userlist field. Next, we look up the user being added and push the session to the user’s ‘sessions’ field.
 
-![](https://github.com/Teleoscope/Teleoscope/blob/dev-demo-4.png)
+![](https://github.com/Teleoscope/Teleoscope/images/dev-demo-4.png)
 
 The image on the left depicts the fields of a session object. The image on the right depicts the fields of a user object. Following the add_user_to_session() request, the user is listed as a contributor to the session and the session is listed on the user’s array of sessions.
 
