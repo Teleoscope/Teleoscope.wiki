@@ -194,7 +194,7 @@ export default function MyComponent(props) {
 ![](https://github.com/Teleoscope/Teleoscope/blob/59655087d6a4ff69f4756f9835f213d48fd1025b/images/Screen%20Shot%202022-04-06%20at%201.07.44%20PM.png)
 
 ## Celery and RabbitMQ
-[Celery](https://docs.celeryproject.org/) is the technology that handles concurrency for Teleoscope. Celery workers consume tasks that are in the [RabbitMQ](https://www.rabbitmq.com/) queue. These were chosen after playing around with many other libraries and were chosen for its simplicity and wide adoption. However, they can be a little difficult to wrap your head around to begin with. I strongly suggest playing with toy examples to get your development environment set up.
+[Celery](https://docs.celeryproject.org/) is the technology that handles concurrency for Teleoscope. Celery workers consume tasks that are in the [RabbitMQ](https://www.rabbitmq.com/) queue. These were chosen after playing around with many other libraries and were chosen for its simplicity and wide adoption. However, they can be a little difficult to wrap your head around to begin with. We strongly suggest playing with toy examples to get your development environment set up.
 
 For example, work through the [Getting Started](https://docs.celeryproject.org/en/stable/getting-started/index.html) tutorial with a local copy of RabbitMQ and Celery to understand how it works. However, since it is installed and run on the LEAP Machine, you do not have to do this unless you’re developing for the backend (i.e., `tasks.py` or `server.py`).
 
@@ -203,19 +203,19 @@ For example, work through the [Getting Started](https://docs.celeryproject.org/e
 
 ## Developing a new API call and UX feature
 
-In this example, I extend the project to allow user collaboration. 
+In this example, we extend the project to allow user collaboration. 
 
-The model for collaboration the team settled on was one that would be simple yet effective. A user can add another user to their session. By doing so, multiple users can have read and write access to the same session and can collaborate on the same session objects. 
+The model for collaboration the team settled on was one that would be simple yet effective. A user can add another user to their session. By doing so, multiple users can have read and write access to the same session and collaborate on the same session objects. 
 
-The first step in developing the collaboration model was to extend the existing data design of the session object. When I began working on the project, sessions were associated with the user that created it, and by a label representing the session's object ID. 
+The first step in developing the collaboration model was to extend the existing data design of the session object. Initially, when working on the project, sessions were associated with the user that created it, and by a label representing the session's object ID. 
 
-I wanted to begin by creating distinctions between sessions to make testing easier. Session labels are a randomly generated one-word string and are visually distinguished by generating a random colour. These are generated on the frontend in TopBar.js and passed to the API via [initialize_session()](https://github.com/Teleoscope/Teleoscope/wiki/Interface-standard#initialize_session). The initialize_session() API call writes a new session to the database, including the random label and colour arguments.
+We begin by creating distinctions between sessions to make testing easier. Session labels are a randomly generated one-word string and are visually distinguished by generating a random colour. These are generated on the frontend in TopBar.js and passed to the API via [initialize_session()](https://github.com/Teleoscope/Teleoscope/wiki/Interface-standard#initialize_session). The initialize_session() API call writes a new session to the database, including the random label and colour arguments.
 
 ![](https://github.com/Teleoscope/Teleoscope/images/dev-demo-1.png)
 
 The image on the left depicts a session object in the database. The label and colour attributes are stored in a history object. The image on the right depicts a session on the interface.
 
-To support the assignment of multiple users to a session, I changed the ‘user’ field to a dictionary named ‘userlist’. ‘userlist’ has two keys:
+To support the assignment of multiple users to a session, we change the ‘user’ field to a dictionary named ‘userlist’. ‘userlist’ has two keys:
 - ‘owner’ - a single user ID representing the user that initialized the session
 - ‘contributors’ - an array of user IDs that have been added to collaborate on the session
 These database design changes were done in the creation of a session under the initialize_session() request.
@@ -224,9 +224,9 @@ These database design changes were done in the creation of a session under the i
 
 The above shows a session object. This time focusing on the new ‘userlist’ field with its associated ‘owner’, and ‘contributors’ keys.
 
-Having set up the session object to handle multiple user assignments, I then created an API call for a user to add a collaborator to their session. A user should be able to add another user to their session, such that the other user can access said session from their session list. Thus, the key components are: who is being added and what session are they being added to. These aforementioned components will be identified on the frontend, and passed as arguments to be processed on the backend.
+Having set up the session object to handle multiple user assignments, we then created an API call for a user to add a collaborator to their session. A user should be able to add another user to their session, such that the other user can access said session from their session list. Thus, the key components are: who is being added and what session are they being added to. These aforementioned components will be identified on the frontend, and passed as arguments to be processed on the backend.
 
-All of the frontend code is implemented in TopBar.js. I added a button titled ‘Add User to Session’ that prompts a dialogue component. The dialogue component has a drop-down form with the helper titled ‘Select User’, a cancel button to exit, and a submit button titled ‘Add’. The drop-down form is populated with the username of every user available on the database. Upon selecting a user from the form, pressing ‘Add’ sends off a backend request containing the active session's ID and the username of said user (that was selected). 
+All of the frontend code is implemented in TopBar.js. We added a button titled ‘Add User to Session’ that prompts a dialogue component. The dialogue component has a drop-down form with the helper titled ‘Select User’, a cancel button to exit, and a submit button titled ‘Add’. The drop-down form is populated with the username of every user available on the database. Upon selecting a user from the form, pressing ‘Add’ sends off a backend request containing the active session's ID and the username of said user (that was selected). 
 
 ![](https://github.com/Teleoscope/Teleoscope/images/dev-demo-3.png)
 
