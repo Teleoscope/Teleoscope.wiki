@@ -211,17 +211,18 @@ image1 image2
 
 The image on the left depicts a session object in the database. The label and colour attributes are stored in a history object. The image on the right depicts a session on the interface.
 
-	To support the assignment of multiple users to a session, I changed the ‘user’ field to a dictionary named ‘userlist’. ‘userlist’ has two keys:
-‘owner’ - a single user ID representing the user that initialized the session
-‘contributors’ - an array of user IDs that have been added to collaborate on the session
+To support the assignment of multiple users to a session, I changed the ‘user’ field to a dictionary named ‘userlist’. ‘userlist’ has two keys:
+- ‘owner’ - a single user ID representing the user that initialized the session
+- ‘contributors’ - an array of user IDs that have been added to collaborate on the session
 These database design changes were done in the creation of a session under the initialize_session() request.
 
 image3
 
 The above shows a session object. This time focusing on the new ‘userlist’ field with its associated ‘owner’, and ‘contributors’ keys.
 
-	Having set up the session object to handle multiple user assignments, I then created an API call for a user to add a collaborator to their session. A user should be able to add another user to their session, such that the other user can access said session from their session list. Thus, the key components are: who is being added and what session are they being added to. These aforementioned components will be identified on the frontend, and passed as arguments to be processed on the backend.
-	All of the frontend code is implemented in TopBar.js. I added a button titled ‘Add User to Session’ that prompts a dialogue component. The dialogue component has a drop-down form with the helper titled ‘Select User’, a cancel button to exit, and a submit button titled ‘Add’. The drop-down form is populated with the username of every user available on the database. Upon selecting a user from the form, pressing ‘Add’ sends off a backend request containing the ID of the session that is active, and the username of said user (that was selected). 
+Having set up the session object to handle multiple user assignments, I then created an API call for a user to add a collaborator to their session. A user should be able to add another user to their session, such that the other user can access said session from their session list. Thus, the key components are: who is being added and what session are they being added to. These aforementioned components will be identified on the frontend, and passed as arguments to be processed on the backend.
+
+All of the frontend code is implemented in TopBar.js. I added a button titled ‘Add User to Session’ that prompts a dialogue component. The dialogue component has a drop-down form with the helper titled ‘Select User’, a cancel button to exit, and a submit button titled ‘Add’. The drop-down form is populated with the username of every user available on the database. Upon selecting a user from the form, pressing ‘Add’ sends off a backend request containing the ID of the session that is active, and the username of said user (that was selected). 
 
 image4 5 6 7 8
 
