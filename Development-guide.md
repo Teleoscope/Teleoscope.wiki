@@ -17,7 +17,7 @@ Here's a good reading on branch management: [Branching guide](https://gist.githu
 
 
 # Data flow diagram
-![Data flow diagram](https://github.com/Teleoscope/Teleoscope/blob/12787d3855a803caa30eeb5e3a41d884eeddb9b5/images/Screenshot%202023-02-08%20133125.png)
+![Data Flow Diagram](https://github.com/Teleoscope/Teleoscope/blob/e0e63ad4d58c28d7aa6e0a1da61e5768d7d79116/images/data-flow-diagram.png)
 
 # Frontend
 
