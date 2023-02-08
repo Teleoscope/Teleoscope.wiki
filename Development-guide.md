@@ -195,7 +195,6 @@ export default function MyComponent(props) {
 ```
 
 # Backend
-![](https://github.com/Teleoscope/Teleoscope/blob/59655087d6a4ff69f4756f9835f213d48fd1025b/images/Screen%20Shot%202022-04-06%20at%201.07.44%20PM.png)
 
 ## Celery and RabbitMQ
 [Celery](https://docs.celeryproject.org/) is the technology that handles concurrency for Teleoscope. Celery workers consume tasks that are in the [RabbitMQ](https://www.rabbitmq.com/) queue. These were chosen after playing around with many other libraries and were chosen for its simplicity and wide adoption. However, they can be a little difficult to wrap your head around to begin with. We strongly suggest playing with toy examples to get your development environment set up.
