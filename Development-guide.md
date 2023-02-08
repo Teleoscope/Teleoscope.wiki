@@ -15,6 +15,10 @@ Your job is to stay active with `main` and with each other. For an idea of frequ
 
 Here's a good reading on branch management: [Branching guide](https://gist.github.com/digitaljhelms/4287848).
 
+
+# Data flow diagram
+![Data flow diagram](https://github.com/Teleoscope/Teleoscope/blob/12787d3855a803caa30eeb5e3a41d884eeddb9b5/images/Screenshot%202023-02-08%20133125.png)
+
 # Frontend
 
 The frontend is based in [NextJS](https://nextjs.org/), which is effectively an optimized [React](https://reactjs.org/) framework. If you don’t have a lot of experience with React, it can be a confusing at first. The most important parts of React to understand are the **virtual DOM/component lifecycle** and the forced **unidirectional dataflow**.
