@@ -2,7 +2,7 @@
 For this project, we'll be using the following standard workflow:
 
 1. Absolutely every change to the repo needs a corresponding issue.
-2. Create a new branch with `<first initial><last initial>_<short isssue name>`, e.g., `pb_menufix`.
+2. Create a new branch with `<first initial><last initial>_<issue #>_<short isssue name>`, e.g., `pb_28_menufix`.
 3. Make your changes on the new branch.
 4. Run any automated tests. Fix any errors.
 5. Merge `main` into your branch (not the other way around!). Deal with any merge conflicts. Go to (3) until no errors or conflicts remain.
