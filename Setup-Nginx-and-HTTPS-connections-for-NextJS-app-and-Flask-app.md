@@ -14,15 +14,17 @@ If the ANSWER SECTION of the response shows a record with type A, the name is te
 * NOTE: the newly added records usually need less than 1 hour to work, sometimes it can take longer.
 
 # Install and configure Nginx
+## Installation of Nginx
 1. SSH into your EC2 instance. If you don’t know how to do it, please see [this](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html).
 2. Make sure you are in the home directory.
 3. To update the packages, run command:\
 `sudo apt-get update`
 4. To install Nginx, run command:\
 `sudo apt-get install nginx`
-5. To create an Nginx configuration file for teleoscope.ca (where the users accessing our NextJS app), run command:\
+## Configuration of Nginx
+1. To create an Nginx configuration file for teleoscope.ca (where the users accessing our NextJS app), run command:\
 `sudo vim /etc/nginx/sites-available/teleoscope.ca`
-6. To let Nginx handle the http connection that wants to access teleoscope.ca pass it to our NextJS port, copy and paste the following text into the document:\
+2. To let Nginx handle the HTTP connection that wants to access teleoscope.ca pass it to our NextJS port, copy and paste the following text into the document:\
 `server {`\
 &nbsp;&nbsp;`listen 80;`\
 &nbsp;&nbsp;`server_name teleoscope.ca;`\
@@ -30,14 +32,14 @@ If the ANSWER SECTION of the response shows a record with type A, the name is te
 &nbsp;&nbsp;&nbsp;&nbsp;`proxy_pass http://127.0.0.1:3000;`\
 &nbsp;&nbsp;`}`\
 `}`
-7. In case you don’t know how to save and exit, type:\
+3. In case you don’t know how to save and exit, type:\
 `:w`\
-and hit “Enter” key to write to the file, then type:\
+and hit the “Enter” key to write to the file, then type:\
 `:q`\
-and hit “Enter” key to quit editing.
-9. To create an Nginx configuration file for auth.teleoscope.ca (where the users accessing our Flask app), run command:\
+and hit the “Enter” key to quit editing.
+4. To create an Nginx configuration file for auth.teleoscope.ca (where the users access our Flask app), run command:\
 `sudo vim /etc/nginx/sites-available/auth.teleoscope.ca`
-10. To let Nginx handle the http connection that wants to access teleoscope.ca pass it to our NextJS port, copy and paste the following text into the document:\
+5. To let Nginx handle the HTTP connection that wants to access auth.teleoscope.ca pass it to our Flask port, copy and paste the following text into the document:\
 `server {`\
 &nbsp;&nbsp;`listen 80;`\
 &nbsp;&nbsp;`server_name auth.teleoscope.ca;`\
@@ -45,8 +47,8 @@ and hit “Enter” key to quit editing.
 &nbsp;&nbsp;&nbsp;&nbsp;`proxy_pass http://127.0.0.1:5000;`\
 &nbsp;&nbsp;`}`\
 `}`
-11. Save the file and exit.
-12. To create symbolic links for the configuration files in the /etc/nginx/sites-enabled directory, run command:\
+6. Save the file and exit.
+7. To create symbolic links for the configuration files in the /etc/nginx/sites-enabled directory, run command:\
 `sudo ln -s /etc/nginx/sites-available/teleoscope.ca /etc/nginx/sites-enabled/teleoscope.ca`\
 and command:\
 `sudo ln -s /etc/nginx/sites-available/auth.teleoscope.ca /etc/nginx/sites-enabled/auth.teleoscope.ca`
