@@ -11,7 +11,8 @@ This instruction is experimented based on an FQDN (Fully Qualified Domain Name) 
 and command:\
 `dig auth.teleoscope.ca`\
 If the ANSWER SECTION of the response shows a record with type A, the name is teleoscope.ca and auth.teleoscope.ca separately, and the value is the desired “Public IPv4 address”, the modification is done. Otherwise, you might need to wait a while.
-* NOTE: the newly added records usually need less than 1 hour to work, sometimes it can take longer.
+* **NOTE:** the newly added records usually need less than 1 hour to work, sometimes it can take longer.
+
 
 # Install and configure Nginx
 ## Installation of Nginx
@@ -21,11 +22,15 @@ If the ANSWER SECTION of the response shows a record with type A, the name is te
 `sudo apt-get update`
 4. To install Nginx, run command:\
 `sudo apt-get install nginx`
+5. To check if Nginx is correctly installed, run command:\
+`sudo service nginx restart`\
+Then, in your browser, go to http://teleoscope.ca. If a simple page with large bold text saying "Welcome to nginx!", the installation is successful.
+
 ## Configuration of Nginx
-1. To create an Nginx configuration file for teleoscope.ca (where the users accessing our NextJS app), run command:\
+1. To create an Nginx configuration file for teleoscope.ca (where the users accessing our NextJS app), run command (of course you can use any text editor that you like!):\
 `sudo vim /etc/nginx/sites-available/teleoscope.ca`
 2. To let Nginx handle the HTTP connection that wants to access teleoscope.ca pass it to our NextJS port, copy and paste the following text into the document:\
-`server {`\
+server {\
 &nbsp;&nbsp;`listen 80;`\
 &nbsp;&nbsp;`server_name teleoscope.ca;`\
 &nbsp;&nbsp;`location / {`\
@@ -37,7 +42,7 @@ If the ANSWER SECTION of the response shows a record with type A, the name is te
 and hit the “Enter” key to write to the file, then type:\
 `:q`\
 and hit the “Enter” key to quit editing.
-4. To create an Nginx configuration file for auth.teleoscope.ca (where the users access our Flask app), run command:\
+4. To create an Nginx configuration file for auth.teleoscope.ca (where the users access our Flask app), run command (of course you can use any text editor that you like!):\
 `sudo vim /etc/nginx/sites-available/auth.teleoscope.ca`
 5. To let Nginx handle the HTTP connection that wants to access auth.teleoscope.ca pass it to our Flask port, copy and paste the following text into the document:\
 `server {`\
@@ -52,3 +57,34 @@ and hit the “Enter” key to quit editing.
 `sudo ln -s /etc/nginx/sites-available/teleoscope.ca /etc/nginx/sites-enabled/teleoscope.ca`\
 and command:\
 `sudo ln -s /etc/nginx/sites-available/auth.teleoscope.ca /etc/nginx/sites-enabled/auth.teleoscope.ca`
+8. To check if the configuration is successful, start the NextJS app, then run command:\
+`sudo service nginx restart`\
+Then, in your browser, go to http://teleoscope.ca. If the app is functioning as usual, the configuration is successful.
+* **NOTE:** The HTTPS port (port 443) is not handled yet because the Certbot will handle the configuration after certificates are requested.
+
+
+# Install Certbot and request certificates
+## Install Certbot
+1. Make sure that you are on the home directory.
+2. To install Certbot, run command:\
+`sudo apt-get install certbot`
+3. To install a Certbot plugin that is used to obtain and manage SSL/TLS certificates for websites running on Nginx web servers using Python, run command:\
+`sudo apt-get install python-certbot-nginx`
+## Request certificates
+1. To request certificates for both websites (teleoscope.ca and auth.teleoscope.ca), run command:\
+`sudo certbot --nginx -d teleoscope.ca -d auth.teleoscope.ca`\
+Then you need to follow the instructions on the terminal to fill in some information.
+* **NOTE:** If the AWS EC2 instance is shut down and then restarted, and the public IP address is changed, new certificates need to be requested.
+
+
+# Check and finish
+1. To restart Nginx, run command:\
+`sudo service nginx restart`
+2. Start the NextJS app and the Flask app.
+3. In your browser, go to https://teleoscope.ca to see if it works.
+
+
+# Credits
+1. https://medium.com/arcadia-technologies/hosting-multiple-apps-on-an-ubuntu-machine-with-nginx-ca87800a755f
+2. https://youtu.be/IwWQG6lEdQQ
+3. https://www.nginx.com/blog/using-free-ssltls-certificates-from-lets-encrypt-with-nginx/
