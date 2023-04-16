@@ -3,7 +3,7 @@ This instruction is experimented based on an FQDN (Fully Qualified Domain Name) 
 # Configure DNS service
 1. Go to the website of the domain registrar that you choose (e.g. Domain People).
 2. Navigate to the DNS record management page.
-3. Find the DNS record that has the domain name (e.g. teleoscope.ca), make sure it has a type of A and the value of the record is the “Public IPv4 address” of your EC2 instance (where the NextJS app and Flask app lives).
+3. Find the DNS record that has the domain name (e.g. teleoscope.ca), make sure it has a type of A and the value of the record is the “Public IPv4 address” of your EC2 instance (where the Next.js app and Flask app lives).
 4. Create a new DNS record with a type of A, a name of [subdomain].teleoscope.ca (e.g. auth.teleoscope.ca), and a value of the same “Public IPv4 address” as above.
 5. If you are doing wildcard subdomains, you can create another record with type A, name *.teleoscope.ca, and value the same as above. This won’t conflict with the auth.teleoscope.ca since specific subdomains will be dealt with first.
 6. To check if the modification is applied, run command:\
@@ -27,9 +27,9 @@ If the ANSWER SECTION of the response shows a record with type A, the name is te
 Then, in your browser, go to http://teleoscope.ca. If a simple page with large bold text saying "Welcome to nginx!", the installation is successful.
 
 ## Configuration of Nginx
-1. To create an Nginx configuration file for teleoscope.ca (where the users accessing our NextJS app), run command (of course you can use any text editor that you like!):\
+1. To create an Nginx configuration file for teleoscope.ca (where the users accessing our Next.js app), run command (of course you can use any text editor that you like!):\
 `sudo vim /etc/nginx/sites-available/teleoscope.ca`
-2. To let Nginx handle the HTTP connection that wants to access teleoscope.ca pass it to our NextJS port, copy and paste the following text into the document:\
+2. To let Nginx handle the HTTP connection that wants to access teleoscope.ca pass it to our Next.js port, copy and paste the following text into the document:\
 server {\
 &nbsp;&nbsp;`listen 80;`\
 &nbsp;&nbsp;`server_name teleoscope.ca;`\
@@ -57,7 +57,7 @@ and hit the “Enter” key to quit editing.
 `sudo ln -s /etc/nginx/sites-available/teleoscope.ca /etc/nginx/sites-enabled/teleoscope.ca`\
 and command:\
 `sudo ln -s /etc/nginx/sites-available/auth.teleoscope.ca /etc/nginx/sites-enabled/auth.teleoscope.ca`
-8. To check if the configuration is successful, start the NextJS app, then run command:\
+8. To check if the configuration is successful, start the Next.js app, then run command:\
 `sudo service nginx restart`\
 Then, in your browser, go to http://teleoscope.ca. If the app is functioning as usual, the configuration is successful.
 * **NOTE:** The HTTPS port (port 443) is not handled yet because the Certbot will handle the configuration after certificates are requested.
@@ -80,7 +80,7 @@ Then you need to follow the instructions on the terminal to fill in some informa
 # Check and finish
 1. To restart Nginx, run command:\
 `sudo service nginx restart`
-2. Start the NextJS app and the Flask app.
+2. Start the Next.js app and the Flask app.
 3. In your browser, go to https://teleoscope.ca to see if it works.
 
 
