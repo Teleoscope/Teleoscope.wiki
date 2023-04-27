@@ -51,4 +51,4 @@ To make the clusters easily interpretable we look to [extract topics](https://gi
 ## Ongoing Research
 The current iteration of the semi-supervised topic model satisfies the general foundations of what we are looking for, but there is plenty of scope for improvement. Our current work is looking the improve the method of topic extraction, as well as extensions to how user-defined groups are represented after clustering.
 
-[See the Topic Modelling code here](https://github.com/Teleoscope/Teleoscope/blob/fda192a761304db1c2866f144d873cbbfacf86e8/backend/clustering.py)
+[See the Topic Modelling code](https://github.com/Teleoscope/Teleoscope/blob/fda192a761304db1c2866f144d873cbbfacf86e8/backend/clustering.py)
