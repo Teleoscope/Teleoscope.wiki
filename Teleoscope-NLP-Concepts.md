@@ -22,6 +22,8 @@ We decided that _reproducibility_ and _explainability_ were two top priorities f
 
 # Semi-Supervised Topic Modelling
 
+by [Leo FK](https://github.com/leofk)
+
 So a user has identified some useful documents by iterating between keyword searches and using the teleoscope feature, great, but what about the rest of the feature space? Topic modelling is an unsupervised machine learning method that categorizes contextually similar documents of an unlabelled corpus into topics. Making use of this allows us to efficiently expose topics from a user’s database that would be otherwise impossible for a user to do in a reasonable amount of time. Typically topic models fit on entirely unlabeled data, but Teleoscope is unique in that some data is user labelled. Recall users build up groups as they explore their database using Teleoscope. These groups inherently represent a cluster of documents that a user deems meaningful together. Given this, we propose a semi-supervised approach to topic modelling in which we make use of user-defined labels–through the assignment of groups–to guide an otherwise unsupervised clustering pipeline.
 
 ## Preprocessing
