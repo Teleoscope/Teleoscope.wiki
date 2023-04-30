@@ -161,3 +161,18 @@ Code location: frontend/util/swr.js, line: 5-34.
    * d. Call the useSWR hook with the url and the custom fetcher. Destructure the data, error, and mutate properties from the result.
    * e. If an error is defined and its status is 401 (Unauthorized), redirect the user to the '/account/login' page using router.push().
    * f. Set the properties of the ret object and return it.
+
+# Deployment Notes
+## Newly added Python packages on the backend
+1. Flask
+2. flask-cors
+3. python-dotenv
+4. bcrypt
+5. pyjwt
+
+## Newly added environment variables
+### Backend
+1. SECRET_KEY: a string value that should be 256-bits long and randomly generated. This is the secret key for encoding JWT.
+### Frontend
+1. NEXT_PUBLIC_AUTH_SERVER: a string value for the URL of authentication server, e.g. https://auth.teleoscope.ca.
+2. SECRET_KEY: a string value that should be 256-bits long and randomly generated. This is the secret key for decoding JWT. This key should be the same as the SECRET_KEY on the backend. 
