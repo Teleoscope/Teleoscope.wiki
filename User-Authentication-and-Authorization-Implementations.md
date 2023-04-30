@@ -125,7 +125,7 @@ Code Breakdown
 # Authorization (Server-side)
 The authorization is achieved by blocking unauthorized requests. The middleware can be used in server-side applications to protect sensitive routes by requiring a valid JWT token to be present in the request's cookies. If the token is valid, the request is allowed to proceed to the protected route handler; otherwise, an 'Unauthorized' response is returned to the client.\
 Code location: frontend/middlewares/authDecorator.js, line: 6-42.
-![image](https://user-images.githubusercontent.com/121971873/235330099-d607b11d-c890-46e2-b61a-d5d54fa3ea61.png)
+![image](https://user-images.githubusercontent.com/121971873/235331282-d7a52d72-c6eb-48ab-aca0-6982c01de573.png)
 ### Code Breakdown
 1. Define the authToken() function that verifies the provided JWT token:
    * a. Use the jwt.verify() method to decode the token using the secret key from the environment variable process.env.SECRET_KEY.
