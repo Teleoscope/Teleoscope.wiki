@@ -174,5 +174,6 @@ Code location: frontend/util/swr.js, line: 5-34.
 ### Backend
 1. SECRET_KEY: a string value that should be 256-bits long and randomly generated. This is the secret key for encoding JWT.
 ### Frontend
-1. NEXT_PUBLIC_AUTH_SERVER: a string value for the URL of authentication server, e.g. https://auth.teleoscope.ca.
+1. NEXT_PUBLIC_AUTH_SERVER: a string value for the URL of the authentication server, e.g. https://auth.teleoscope.ca.
 2. SECRET_KEY: a string value that should be 256-bits long and randomly generated. This is the secret key for decoding JWT. This key should be the same as the SECRET_KEY on the backend. 
+3. NEXT_PUBLIC_NEED_AUTH: a value that can be either true or false. If this value is true, all requests sent to API routes in frontend/pages will be checked. If this value is false, then no checking will be performed.
