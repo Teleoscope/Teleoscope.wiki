@@ -7,6 +7,7 @@
 - Also want an align option, that's starting to get annoying
 - Inline rename
 - Teleoscope output port
+- Workflow output port?
 
 ### Process
 - Started looking for privacy
@@ -14,4 +15,4 @@
 - Renamed groups a few times
 - Figured out a first-pass categorizing system for privacy-related searches tech/non-tech but interesting/not very interesting
 - Realized ordering was possible and important, ordered by certain posts
-
+- Thinking about needing to differentiate further, good place to stop and rearrange things spatially for a bit to get understanding
