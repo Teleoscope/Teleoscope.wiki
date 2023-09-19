@@ -8,6 +8,7 @@
 - Inline rename
 - Teleoscope output port
 - Workflow output port?
+- Does it make sense to have a similarity score in an intersection/op?
 
 ### Process
 - Started looking for privacy
