@@ -1,0 +1,17 @@
+# Using Teleoscope
+
+## Sept 19, 2023
+
+### Features/bugs
+- Initialized new workspace, immediately realized I need a delete/rename workspace option
+- Also want an align option, that's starting to get annoying
+- Inline rename
+- Teleoscope output port
+
+### Process
+- Started looking for privacy
+- Looked through a bunch of privacy posts
+- Renamed groups a few times
+- Figured out a first-pass categorizing system for privacy-related searches tech/non-tech but interesting/not very interesting
+- Realized ordering was possible and important, ordered by certain posts
+
