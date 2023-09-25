@@ -1,5 +1,19 @@
 # Using Teleoscope
 
+## Sept 25, 2023
+### Features/Bugs
+- Quick group feature (i.e., 1 2 3 keys)
+
+
+### Process
+- Added Ivan to workspace
+- Reorienting teleoscope to be more techy
+- Discovered security cams as a whole concept I had no idea about
+- wanted to remove security cams from the search so made another with a diff
+- found a bunch of random techy stuff and added to a group
+- made a union with two techy groups
+- feeling like "snooping" is a major theme
+
 ## Sept 19, 2023
 
 ### Features/bugs
