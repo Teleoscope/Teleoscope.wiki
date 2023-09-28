@@ -1,5 +1,14 @@
 # Using Teleoscope
 
+## Sept 28, 2023
+### Features/Bugs
+- Commit group feature: make group out of any doclist
+- Interrupt/Pause projection calculation
+
+### Process
+- Make a projection (realized that adding to it would take a long time/unsure if memory would handle it)
+- Must be a bug with projections right now, clusters aren't making much sense
+
 ## Sept 25, 2023
 ### Features/Bugs
 - Quick group feature (i.e., 1 2 3 keys)
