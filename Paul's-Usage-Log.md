@@ -1,5 +1,15 @@
 # Using Teleoscope
 
+## Oct 11, 2023
+### Features/bugs
+- Double-click min/maximize not working
+- Still something wrong with projections
+- Should bookmarks be relative to a Teleoscope? Thinking about how to deal with this
+
+### Process
+- Started looking at "Teen" keyword -> Teleoscope -> Bookmarks -> Group -> Teleoscope
+- Starting to get conceptual categories of themes that I care about, but trying to figure out how to phrase/architect them
+
 ## Sept 28, 2023
 ### Features/Bugs
 - Commit group feature: make group out of any doclist
@@ -12,7 +22,6 @@
 ## Sept 25, 2023
 ### Features/Bugs
 - Quick group feature (i.e., 1 2 3 keys)
-
 
 ### Process
 - Added Ivan to workspace
