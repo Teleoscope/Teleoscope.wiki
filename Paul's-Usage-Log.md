@@ -6,11 +6,13 @@
 - Want copy between workflows (still)
 - Wanting just free-flowing notes/text
 - Copy Teleoscope to Group feature wanted (stops possible cycles)
+- Some kind of note problem
 
 ### Process
 - Started new workflow to have an open canvas now that I'm getting an idea for themes
 - Made a new note to clarify what I wanted
 - Found good keywords
+- Working back and forth between keywords and trying 
 
 
 ## Oct 11, 2023
