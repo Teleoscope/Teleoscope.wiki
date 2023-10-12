@@ -1,5 +1,18 @@
 # Using Teleoscope
 
+## Oct 12, 2023
+### Features/bugs
+- Fixed double-click
+- Want copy between workflows (still)
+- Wanting just free-flowing notes/text
+- Copy Teleoscope to Group feature wanted (stops possible cycles)
+
+### Process
+- Started new workflow to have an open canvas now that I'm getting an idea for themes
+- Made a new note to clarify what I wanted
+- Found good keywords
+
+
 ## Oct 11, 2023
 ### Features/bugs
 - Double-click min/maximize not working
