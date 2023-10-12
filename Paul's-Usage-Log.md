@@ -12,7 +12,10 @@
 - Started new workflow to have an open canvas now that I'm getting an idea for themes
 - Made a new note to clarify what I wanted
 - Found good keywords
-- Working back and forth between keywords and trying 
+- Working back and forth between keywords and trying different unions/differences
+- Decided to work on WiFi particularly and found differentiators for Wifi vs. Shared Device problems
+
+
 
 
 ## Oct 11, 2023
