@@ -1,5 +1,17 @@
 # Using Teleoscope
 
+## Oct 13, 2023
+### Features/bugs
+- Still searching through different layout algorithms
+- Want a whole-workflow input/output node
+
+### Process
+- Messing around with more keywords
+- Found a key post that I really liked
+- Now teleoscoping with that in mind
+- Trying to avoid certain repetitive posts 
+
+
 ## Oct 12, 2023
 ### Features/bugs
 - Fixed double-click
