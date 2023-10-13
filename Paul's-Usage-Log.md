@@ -10,6 +10,7 @@
 - Found a key post that I really liked
 - Now teleoscoping with that in mind
 - Trying to avoid certain repetitive posts 
+- A lot of random exploration today using search + rank
 
 
 ## Oct 12, 2023
