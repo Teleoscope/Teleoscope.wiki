@@ -1,5 +1,17 @@
 # Using Teleoscope
 
+## Oct 15, 2023
+
+### Features/bugs
+- Pause projection calculation
+- Would be nice if we could import/link to docs on the workspace
+
+
+### Process
+- Needed to go back to RQs and formalize a direction
+
+
+
 ## Oct 13, 2023
 ### Features/bugs
 - Still searching through different layout algorithms
